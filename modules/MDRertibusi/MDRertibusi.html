@@ -1,0 +1,107 @@
+<div class="{{module_id_class}} md-retribusi-view">
+    <div class="card mb-3">
+        <div class="card-header d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3">
+            <div>
+                <h5 class="mb-0"><i class="bx bx-database me-2"></i>Data Retribusi</h5>
+                <small class="text-muted">Kelola daftar jenis retribusi umum.</small>
+            </div>
+            <div class="d-flex flex-column flex-sm-row align-items-stretch align-items-sm-center gap-2 dt-toolbar">
+                <button type="button" class="btn btn-sm btn-primary btn-add" title="Tambah Data" data-bs-toggle="modal" data-bs-target="#modalRetribusi">
+                    <i class="bx bx-plus me-1"></i>
+                    <span>Tambah</span>
+                </button>
+                <button type="button" class="btn btn-sm btn-label-secondary btn-refresh" title="Refresh">
+                    <i class="bx bx-refresh"></i>
+                </button>
+                <div class="input-group input-group-sm">
+                    <span class="input-group-text"><i class="bx bx-search"></i></span>
+                    <input type="text" name="table_search" class="form-control search-input" placeholder="Filter retribusi">
+                </div>
+            </div>
+        </div>
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-retribusi table-striped table-hover"></table>
+            </div>
+        </div>
+        <div class="overlay d-none">
+            <div class="spinner-border text-primary" role="status"><span class="visually-hidden">Loading...</span></div>
+        </div>
+    </div>
+
+    <!-- Modal Retribusi (Add/Edit) -->
+    <div class="modal fade" id="modalRetribusi" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-scrollable">
+            <div class="modal-content">
+                <div class="modal-header bg-label-primary">
+                    <h5 class="modal-title"><i class="bx bx-database me-2"></i><span class="modal-title-text">Tambah Retribusi</span></h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <form id="formRetribusi" class="needs-validation" novalidate>
+                    <div class="modal-body">
+                        <input type="hidden" name="id" class="form-control id">
+                        <input type="hidden" name="flag" class="form-control flag" value="1">
+                        <div class="row g-3">
+                            <div class="col-12">
+                                <label class="form-label fw-semibold">Nama Retribusi <span class="text-danger">*</span></label>
+                                <input type="text" class="form-control retribusi" name="retribusi" required placeholder="Masukkan nama retribusi">
+                                <div class="invalid-feedback">Nama retribusi wajib diisi</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-label-secondary" data-bs-dismiss="modal"><i class="bx bx-x me-1"></i> Batal</button>
+                        <button type="submit" class="btn btn-primary"><i class="bx bx-save me-1"></i> Simpan</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Detail Retribusi -->
+    <div class="modal fade" id="modalDetailRetribusi" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-scrollable">
+            <div class="modal-content">
+                <div class="modal-header bg-label-primary">
+                    <h5 class="modal-title"><i class="bx bx-show me-2"></i>Detail Retribusi</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">ID</label>
+                            <p class="form-control-plaintext detail-id">-</p>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">Nama Retribusi</label>
+                            <p class="form-control-plaintext detail-retribusi">-</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-label-secondary" data-bs-dismiss="modal"><i class="bx bx-x me-1"></i> Tutup</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Confirm Delete -->
+    <div class="modal fade" id="modalConfirmDelete" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-sm">
+            <div class="modal-content">
+                <div class="modal-header bg-label-danger">
+                    <h5 class="modal-title"><i class="bx bx-trash me-2"></i>Konfirmasi Hapus</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <p>Yakin akan menghapus data <strong class="delete-retribusi-name"></strong>?</p>
+                    <p class="text-muted small">Tindakan ini tidak dapat dibatalkan.</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-label-secondary" data-bs-dismiss="modal"><i class="bx bx-x me-1"></i> Batal</button>
+                    <button type="button" class="btn btn-danger btn-confirm-delete"><i class="bx bx-trash me-1"></i> Hapus</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,82 @@
+<div class="{{module_id_class}} lap-piutang-pasar-view">
+    <div class="card mb-3">
+        <div class="card-header d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3">
+            <div>
+            <h5 class="mb-0"><i class="bx bx-dollar-circle me-2"></i>Laporan Piutang Pasar</h5>
+                <small class="text-muted">Rekap piutang retribusi pasar yang belum terbayar.</small>
+            </div>
+            <div class="overlay d-none">
+                <div class="spinner-border text-primary" role="status"><span class="visually-hidden">Loading...</span></div>
+            </div>
+        </div>
+        <div class="card-body">
+            <form class="form-horizontal row g-3" id="form-search">
+                <div class="col-md-2">
+                    <label for="bulanawal" class="form-label fw-semibold">Bulan Awal</label>
+                    <select name="bulanawal" id="bulanawal" class="form-select cb-bulanawal">
+                        <option value="">Pilih Bulan</option>
+                        <option value="01">Januari</option>
+                        <option value="02">Februari</option>
+                        <option value="03">Maret</option>
+                        <option value="04">April</option>
+                        <option value="05">Mei</option>
+                        <option value="06">Juni</option>
+                        <option value="07">Juli</option>
+                        <option value="08">Agustus</option>
+                        <option value="09">September</option>
+                        <option value="10">Oktober</option>
+                        <option value="11">November</option>
+                        <option value="12">Desember</option>
+                    </select>
+                </div>
+                <div class="col-md-2">
+                    <label for="tahunawal" class="form-label fw-semibold">Tahun Awal</label>
+                    <select name="tahunawal" id="tahunawal" class="form-select cb-tahunawal">
+                        <option value="">Pilih Tahun</option>
+                    </select>
+                </div>
+                <div class="col-md-1 d-flex align-items-center justify-content-center">
+                    <label class="form-label fw-semibold mb-0">s/d</label>
+                </div>
+                <div class="col-md-2">
+                    <label for="bulanakhir" class="form-label fw-semibold">Bulan Akhir</label>
+                    <select name="bulanakhir" id="bulanakhir" class="form-select cb-bulanakhir">
+                        <option value="">Pilih Bulan</option>
+                        <option value="01">Januari</option>
+                        <option value="02">Februari</option>
+                        <option value="03">Maret</option>
+                        <option value="04">April</option>
+                        <option value="05">Mei</option>
+                        <option value="06">Juni</option>
+                        <option value="07">Juli</option>
+                        <option value="08">Agustus</option>
+                        <option value="09">September</option>
+                        <option value="10">Oktober</option>
+                        <option value="11">November</option>
+                        <option value="12">Desember</option>
+                    </select>
+                </div>
+                <div class="col-md-2">
+                    <label for="tahunakhir" class="form-label fw-semibold">Tahun Akhir</label>
+                    <select name="tahunakhir" id="tahunakhir" class="form-select cb-tahunakhir">
+                        <option value="">Pilih Tahun</option>
+                    </select>
+                </div>
+                <div class="col-md-2 d-flex align-items-end">
+                    <button type="button" class="btn btn-success w-100" id="btnTampil">
+                        <i class="bx bx-search me-1"></i> Tampilkan
+                    </button>
+                </div>
+                <div class="col-md-2 d-flex align-items-end">
+                    <button type="button" class="btn btn-danger w-100" id="cetak_excel">
+                        <i class="bx bx-spreadsheet me-1"></i> Export Excel
+                    </button>
+                </div>
+            </form>
+            <hr>
+            <div class="table-lap-piutang-pasar-wrapper">
+                <table id="body" class="table table-lap-piutang-pasar table-striped table-hover"></table>
+            </div>
+        </div>
+    </div>
+</div>

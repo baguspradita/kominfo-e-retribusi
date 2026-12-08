@@ -1,0 +1,124 @@
+<div class="{{module_id_class}} md-rusunawa-view">
+    <div class="card mb-3">
+        <div class="card-header d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3">
+            <div>
+                <h5 class="mb-0"><i class="bx bx-home-alt me-2"></i>Data Rusunawa</h5>
+                <small class="text-muted">Kelola data rusunawa: kode, nama, dan alamat.</small>
+            </div>
+            <div class="d-flex flex-column flex-sm-row align-items-stretch align-items-sm-center gap-2 dt-toolbar">
+                <button type="button" class="btn btn-sm btn-primary btn-add" title="Tambah Data" data-bs-toggle="modal" data-bs-target="#modalRusunawa">
+                    <i class="bx bx-plus me-1"></i>
+                    <span>Tambah</span>
+                </button>
+                <button type="button" class="btn btn-sm btn-label-secondary btn-refresh" title="Refresh">
+                    <i class="bx bx-refresh"></i>
+                </button>
+                <div class="input-group input-group-sm">
+                    <span class="input-group-text"><i class="bx bx-search"></i></span>
+                    <input type="text" name="table_search" class="form-control search-input" placeholder="Filter rusunawa">
+                </div>
+            </div>
+        </div>
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-rusunawa table-striped table-hover"></table>
+            </div>
+        </div>
+        <div class="overlay d-none">
+            <div class="spinner-border text-primary" role="status"><span class="visually-hidden">Loading...</span></div>
+        </div>
+    </div>
+
+    <!-- Modal Rusunawa (Add/Edit) -->
+    <div class="modal fade" id="modalRusunawa" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-scrollable">
+            <div class="modal-content">
+                <div class="modal-header bg-label-primary">
+                    <h5 class="modal-title"><i class="bx bx-home-alt me-2"></i><span class="modal-title-text">Tambah Rusunawa</span></h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <form id="formRusunawa" class="needs-validation" novalidate>
+                    <div class="modal-body">
+                        <input type="hidden" name="id_rusunawa" class="form-control id_rusunawa">
+                        <input type="hidden" name="flag" class="form-control flag" value="1">
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold">Kode Rusunawa <span class="text-danger">*</span></label>
+                                <input type="text" class="form-control koderusun" name="koderusun" required placeholder="Masukkan kode rusunawa">
+                                <div class="invalid-feedback">Kode rusunawa wajib diisi</div>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold">Nama Rusunawa <span class="text-danger">*</span></label>
+                                <input type="text" class="form-control rusunawa" name="rusunawa" required placeholder="Masukkan nama rusunawa">
+                                <div class="invalid-feedback">Nama rusunawa wajib diisi</div>
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label fw-semibold">Alamat</label>
+                                <textarea class="form-control alamat" name="alamat" rows="3" placeholder="Masukkan alamat rusunawa"></textarea>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-label-secondary" data-bs-dismiss="modal"><i class="bx bx-x me-1"></i> Batal</button>
+                        <button type="submit" class="btn btn-primary"><i class="bx bx-save me-1"></i> Simpan</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Detail Rusunawa -->
+    <div class="modal fade" id="modalDetailRusunawa" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-scrollable">
+            <div class="modal-content">
+                <div class="modal-header bg-label-primary">
+                    <h5 class="modal-title"><i class="bx bx-show me-2"></i>Detail Rusunawa</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">ID</label>
+                            <p class="form-control-plaintext detail-id_rusunawa">-</p>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">Kode Rusunawa</label>
+                            <p class="form-control-plaintext detail-koderusun">-</p>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">Nama Rusunawa</label>
+                            <p class="form-control-plaintext detail-rusunawa">-</p>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">Alamat</label>
+                            <p class="form-control-plaintext detail-alamat">-</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-label-secondary" data-bs-dismiss="modal"><i class="bx bx-x me-1"></i> Tutup</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Confirm Delete -->
+    <div class="modal fade" id="modalConfirmDelete" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-sm">
+            <div class="modal-content">
+                <div class="modal-header bg-label-danger">
+                    <h5 class="modal-title"><i class="bx bx-trash me-2"></i>Konfirmasi Hapus</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <p>Yakin akan menghapus data <strong class="delete-rusunawa-name"></strong>?</p>
+                    <p class="text-muted small">Tindakan ini tidak dapat dibatalkan.</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-label-secondary" data-bs-dismiss="modal"><i class="bx bx-x me-1"></i> Batal</button>
+                    <button type="button" class="btn btn-danger btn-confirm-delete"><i class="bx bx-trash me-1"></i> Hapus</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

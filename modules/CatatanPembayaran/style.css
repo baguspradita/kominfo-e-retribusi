@@ -1,0 +1,30 @@
+/* CatatanPembayaran — custom styles */
+
+.kop table td {
+    padding: 4px 8px;
+    font-size: 0.95rem;
+}
+
+.kop table td:first-child {
+    width: 120px;
+    font-weight: 500;
+}
+
+.table-responsive {
+    overflow-x: auto;
+}
+
+@media print {
+    .card-header,
+    .btn,
+    .overlay {
+        display: none !important;
+    }
+    .card {
+        border: none !important;
+        box-shadow: none !important;
+    }
+    .card-body {
+        padding: 0 !important;
+    }
+}

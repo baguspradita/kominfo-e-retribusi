@@ -1,0 +1,74 @@
+/* RetribusiImport — minimal styling, following basefw/Sneat patterns */
+
+.retribusi-import-view .card {
+    box-shadow: 0 7px 20px rgba(45,66,76,.07);
+    border: 1px solid #dfe7eb;
+    border-radius: 6px;
+}
+
+.retribusi-import-view .card-header {
+    background: #f7faf9;
+    border-bottom: 1px solid #e3ecea;
+}
+
+.retribusi-import-view .table-retribusi-import {
+    margin-bottom: 0;
+}
+
+.retribusi-import-view .jsgrid-table .jsgrid-header-row > .jsgrid-header-cell {
+    background: #fbfcfc;
+    border-bottom: 1px solid #e3ecea;
+    color: #607176;
+    font-size: 12px;
+    text-transform: uppercase;
+    font-weight: 700;
+}
+
+.retribusi-import-view .jsgrid-table .jsgrid-row > .jsgrid-cell {
+    padding: 11px 14px !important;
+    vertical-align: middle;
+    border-bottom: 1px solid #edf2f1;
+}
+
+.retribusi-import-view .jsgrid-table .jsgrid-row:hover > .jsgrid-cell {
+    background: #f7faf9;
+}
+
+.retribusi-import-view .badge {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 7px;
+    border-radius: 4px;
+}
+
+.retribusi-import-view .input-group .form-control {
+    border-right: 0;
+}
+
+.retribusi-import-view .input-group-text {
+    background: #fff;
+    border-right: 0;
+}
+
+.retribusi-import-view .overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(255,255,255,0.8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+    border-radius: 6px;
+}
+
+.retribusi-import-view .form-upload .input-group {
+    flex-wrap: nowrap;
+}
+
+.retribusi-import-view .alert {
+    border-radius: 6px;
+    font-size: 13px;
+}

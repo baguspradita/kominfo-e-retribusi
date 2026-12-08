@@ -1,0 +1,68 @@
+<div class="{{module_id_class}} lap-catatan-pembayaran-view">
+    <div class="card mb-3">
+        <div class="card-header d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3">
+            <div>
+            <h5 class="mb-0"><i class="bx bx-receipt me-2"></i>Laporan Catatan Pembayaran Rusunawa</h5>
+                <small class="text-muted">Rekap catatan pembayaran retribusi per periode dan jenis bayar.</small>
+            </div>
+            <div class="overlay d-none">
+                <div class="spinner-border text-primary" role="status"><span class="visually-hidden">Loading...</span></div>
+            </div>
+        </div>
+        <div class="card-body">
+            <form class="form-horizontal row g-3" id="form-search">
+                <div class="col-md-3">
+                    <label for="nama" class="form-label fw-semibold">Nama Penghuni</label>
+                    <input type="text" name="nama" id="nama" class="form-control" placeholder="Nama penghuni">
+                </div>
+                <div class="col-md-2">
+                    <label for="kodetagihan" class="form-label fw-semibold">Kode Tagihan Bank</label>
+                    <input type="text" name="kodetagihan" id="kodetagihan" class="form-control" placeholder="Kode tagihan">
+                </div>
+                <div class="col-md-3">
+                    <label for="cb-rusun" class="form-label fw-semibold">Rusunawa</label>
+                    <select name="koderusun" id="cb-rusun" class="form-select cb-rusun">
+                        <option value="">Semua Rusun</option>
+                    </select>
+                </div>
+                <div class="col-md-2">
+                    <label for="jnsbayar" class="form-label fw-semibold">Jenis Bayar</label>
+                    <select name="jnsbayar" id="jnsbayar" class="form-select jnsbayar">
+                        <option value="">All</option>
+                        <option value="QRIS">Qris</option>
+                    </select>
+                </div>
+            </form>
+            <form class="form-horizontal row g-3" id="form-search2">
+                <div class="col-md-3">
+                    <label for="tgl_awal" class="form-label fw-semibold">Tanggal Awal</label>
+                    <div class="input-group">
+                        <input type="text" name="tgl_awal" id="tgl_awal" class="form-control datepicker" placeholder="Tgl Awal" data-date-format="yyyy-mm-dd">
+                        <span class="input-group-text"><i class="bx bx-calendar"></i></span>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <label for="tgl_akhir" class="form-label fw-semibold">Tanggal Akhir</label>
+                    <div class="input-group">
+                        <input type="text" name="tgl_akhir" id="tgl_akhir" class="form-control datepicker" placeholder="Tgl Akhir" data-date-format="yyyy-mm-dd">
+                        <span class="input-group-text"><i class="bx bx-calendar"></i></span>
+                    </div>
+                </div>
+                <div class="col-md-2 d-flex align-items-end">
+                    <button type="button" class="btn btn-success w-100" id="btnTampil">
+                        <i class="bx bx-search me-1"></i> Tampilkan
+                    </button>
+                </div>
+                <div class="col-md-2 d-flex align-items-end">
+                    <button type="button" class="btn btn-danger w-100" id="cetak_excel">
+                        <i class="bx bx-spreadsheet me-1"></i> Export Excel
+                    </button>
+                </div>
+            </form>
+            <hr>
+            <div class="table-lap-catatan-wrapper">
+                <table id="body" class="table table-lap-catatan-pembayaran table-striped table-hover"></table>
+            </div>
+        </div>
+    </div>
+</div>

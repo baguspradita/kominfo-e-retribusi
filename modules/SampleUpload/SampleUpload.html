@@ -1,0 +1,69 @@
+<div class="{{module_id_class}} sample-upload-module">
+    <div class="sample-upload-shell">
+        <div class="sample-upload-header">
+            <div>
+                <h5>Sample Upload</h5>
+                <small>Contoh module upload file dengan validasi dari Settings Aplikasi.</small>
+            </div>
+            <button type="button" class="btn btn-label-secondary btn-refresh-file">
+                <i class="bx bx-refresh"></i> Refresh
+            </button>
+        </div>
+
+        <div class="sample-upload-grid">
+            <div class="sample-upload-card">
+                <form id="sample-upload-form" enctype="multipart/form-data">
+                    <div class="mb-3">
+                        <label class="form-label">Jenis Upload</label>
+                        <select class="form-select upload-type" name="upload_type">
+                            <option value="file">Dokumen</option>
+                            <option value="foto">Foto</option>
+                        </select>
+                        <small class="form-text text-muted upload-rule"></small>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Judul / Keterangan</label>
+                        <input type="text" class="form-control" name="title" placeholder="Contoh: Dokumen uji upload">
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Pilih File</label>
+                        <input type="file" class="form-control upload-file" name="sample_file">
+                    </div>
+
+                    <div class="upload-preview">
+                        <i class="bx bx-file"></i>
+                        <div>
+                            <strong class="preview-name">Belum ada file dipilih</strong>
+                            <small class="preview-meta">Pilih file untuk melihat detail singkat.</small>
+                        </div>
+                    </div>
+
+                    <div class="sample-upload-actions">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="bx bx-upload"></i> Upload
+                        </button>
+                        <button type="reset" class="btn btn-label-secondary btn-reset-upload">
+                            Reset
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="sample-upload-card">
+                <div class="file-list-header">
+                    <div>
+                        <h6>File Terupload</h6>
+                        <small class="file-total">0 file</small>
+                    </div>
+                </div>
+                <div class="file-list"></div>
+            </div>
+        </div>
+
+        <div class="overlay">
+            <i class="bx bx-loader bx-spin"></i>
+        </div>
+    </div>
+</div>

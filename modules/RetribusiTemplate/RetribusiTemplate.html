@@ -1,0 +1,58 @@
+<div class="{{module_id_class}} retribusi-template-view">
+    <div class="card mb-3">
+        <div class="card-header d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3">
+            <div>
+                <h5 class="mb-0"><i class="bx bx-copy me-2"></i>Data Pasar (Template Referensi)</h5>
+                <small class="text-muted">Referensi data pasar untuk template retribusi.</small>
+            </div>
+            <div class="d-flex flex-column flex-sm-row align-items-stretch align-items-sm-center gap-2 dt-toolbar">
+                <button type="button" class="btn btn-sm btn-label-secondary btn-refresh" title="Refresh">
+                    <i class="bx bx-refresh"></i>
+                </button>
+                <div class="input-group input-group-sm">
+                    <span class="input-group-text"><i class="bx bx-search"></i></span>
+                    <input type="text" name="table_search" class="form-control search-input" placeholder="Filter data">
+                </div>
+            </div>
+        </div>
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-retribusi-template table-striped table-hover"></table>
+            </div>
+        </div>
+        <div class="overlay d-none">
+            <div class="spinner-border text-primary" role="status"><span class="visually-hidden">Loading...</span></div>
+        </div>
+    </div>
+
+    <!-- Modal Detail Pasar -->
+    <div class="modal fade" id="modalDetailPasar" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-scrollable">
+            <div class="modal-content">
+                <div class="modal-header bg-label-primary">
+                    <h5 class="modal-title"><i class="bx bx-store-alt me-2"></i>Detail Pasar</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">Kode Pasar</label>
+                            <p class="form-control-plaintext detail-kodepasar">-</p>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">Nama Pasar</label>
+                            <p class="form-control-plaintext detail-pasar">-</p>
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label fw-semibold">Alamat</label>
+                            <p class="form-control-plaintext detail-alamat">-</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-label-secondary" data-bs-dismiss="modal"><i class="bx bx-x me-1"></i> Tutup</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,65 @@
+/* MODUL REFERENSI FASE 3 — pola standar migrasi modul retribusi (jangan diubah; copy sebagai template Fase 4) */
+
+.retribusi-template-view .jsgrid-table .jsgrid-cell {
+    vertical-align: middle;
+}
+
+.retribusi-template-view .jsgrid-table .jsgrid-header-row > .jsgrid-header-cell {
+    background-color: var(--bs-gray-100);
+    font-weight: 600;
+}
+
+.retribusi-template-view .table-retribusi-template .jsgrid-row:hover {
+    background-color: var(--bs-gray-50);
+}
+
+.retribusi-template-view .btn-detail,
+.retribusi-template-view .btn-edit,
+.retribusi-template-view .btn-delete {
+    transition: all 0.15s ease;
+}
+
+.retribusi-template-view .btn-detail:hover {
+    background-color: var(--bs-primary-bg-subtle);
+    color: var(--bs-primary);
+}
+
+.retribusi-template-view .btn-edit:hover {
+    background-color: var(--bs-info-bg-subtle);
+    color: var(--bs-info);
+}
+
+.retribusi-template-view .btn-delete:hover {
+    background-color: var(--bs-danger-bg-subtle);
+    color: var(--bs-danger);
+}
+
+.retribusi-template-view .overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(255,255,255,0.7);
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.retribusi-template-view .card {
+    position: relative;
+}
+
+#modalDetailPasar .modal-header.bg-label-primary {
+    background-color: var(--bs-primary-bg-subtle) !important;
+    color: var(--bs-primary);
+    border-bottom: 1px solid var(--bs-primary-border-subtle);
+}
+
+#modalDetailPasar .form-control-plaintext {
+    background-color: var(--bs-gray-100);
+    border-radius: var(--bs-border-radius);
+    padding: 0.5rem 0.75rem;
+    margin-bottom: 0;
+}

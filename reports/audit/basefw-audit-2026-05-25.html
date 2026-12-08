@@ -1,0 +1,161 @@
+﻿<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Audit Teknis BaseFW - 25 Mei 2026</title>
+<style>
+@page { size: A4; margin: 16mm 14mm; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: Inter, Segoe UI, Arial, sans-serif; color: #18212f; background: #f6f8fb; font-size: 12px; line-height: 1.55; }
+.page { width: 210mm; min-height: 297mm; margin: 0 auto; padding: 18mm 14mm; background: #fff; page-break-after: always; position: relative; overflow: hidden; }
+.page:last-child { page-break-after: auto; }
+.cover { background: linear-gradient(135deg, #0f172a 0%, #1d4ed8 55%, #06b6d4 100%); color: #fff; display: flex; flex-direction: column; justify-content: space-between; }
+.cover::after { content: ''; position: absolute; right: -45mm; bottom: -45mm; width: 130mm; height: 130mm; border-radius: 50%; background: rgba(255,255,255,.12); }
+.kicker { text-transform: uppercase; letter-spacing: .14em; font-size: 11px; color: #bae6fd; font-weight: 700; }
+h1 { font-size: 42px; line-height: 1.05; margin: 14px 0 14px; letter-spacing: 0; }
+h2 { font-size: 22px; line-height: 1.2; margin: 0 0 14px; color: #0f172a; }
+h3 { font-size: 14px; margin: 18px 0 8px; color: #111827; }
+p { margin: 0 0 10px; }
+.lead { font-size: 16px; max-width: 145mm; color: #e0f2fe; }
+.meta { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 30px; max-width: 150mm; }
+.meta div, .metric, .card { border: 1px solid #dbe4f0; background: #fff; border-radius: 14px; padding: 14px; }
+.cover .meta div { background: rgba(255,255,255,.12); border-color: rgba(255,255,255,.25); color: #fff; }
+.meta b { display: block; font-size: 11px; opacity: .75; margin-bottom: 3px; }
+.metrics { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 16px 0 18px; }
+.metric { text-align: center; background: #f8fafc; }
+.metric strong { display: block; font-size: 24px; color: #2563eb; }
+.badge { display: inline-block; border-radius: 999px; padding: 3px 9px; color: #fff; font-size: 10px; font-weight: 700; white-space: nowrap; }
+.critical { background:#7f1d1d; } .high { background:#dc2626; } .medium { background:#f59e0b; color:#271300; } .low { background:#16a34a; } .info { background:#2563eb; }
+.callout { border-radius: 14px; padding: 14px 16px; margin: 12px 0; border: 1px solid #bfdbfe; background: #eff6ff; }
+.callout.warn { border-color:#fed7aa; background:#fff7ed; }
+.callout.danger { border-color:#fecaca; background:#fef2f2; }
+.callout.good { border-color:#bbf7d0; background:#f0fdf4; }
+table { width: 100%; border-collapse: collapse; margin: 10px 0 14px; background: #fff; border-radius: 10px; overflow: hidden; }
+th { text-align:left; background:#e0f2fe; color:#0f172a; font-size:11px; padding:9px; border: 1px solid #cbd5e1; }
+td { padding:9px; border:1px solid #e2e8f0; vertical-align: top; }
+ul { margin: 8px 0 10px 18px; padding: 0; }
+li { margin-bottom: 5px; }
+.code { font-family: Consolas, monospace; background:#f1f5f9; border-radius:5px; padding:1px 4px; color:#334155; }
+.footer { position: absolute; left: 14mm; right: 14mm; bottom: 8mm; display:flex; justify-content:space-between; color:#94a3b8; font-size:10px; border-top: 1px solid #e2e8f0; padding-top: 6px; }
+.grid-2 { display:grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.small { color:#64748b; font-size:10px; }
+@media print { body { background:#fff; } .page { margin:0; box-shadow:none; } }
+</style>
+</head>
+<body>
+<section class="page cover">
+  <div>
+    <div class="kicker">BaseFW Technical Audit</div>
+    <h1>Audit Bug, Security & Runtime Readiness</h1>
+    <p class="lead">Laporan audit untuk base framework PHP, MySQL, jQuery AJAX, dan SPA modular yang sedang dipersiapkan sebagai fondasi sistem baru.</p>
+    <div class="meta">
+      <div><b>Tanggal</b>25 Mei 2026</div>
+      <div><b>Scope</b>C:\laragon\www\basefw</div>
+      <div><b>Kesimpulan</b>Development-ready, belum production-ready</div>
+    </div>
+  </div>
+  <div class="small" style="color:#dbeafe; max-width:150mm;">Audit berbasis pembacaan kode, konfigurasi, tabel module/setting, dan smoke review runtime lokal. Ini bukan penetration test penuh, tetapi cukup untuk menentukan prioritas hardening sebelum production.</div>
+</section>
+
+<section class="page">
+  <h2>Ringkasan Eksekutif</h2>
+  <div class="metrics">
+    <div class="metric"><strong>68</strong>Readiness score</div>
+    <div class="metric"><strong>7</strong>Temuan prioritas</div>
+    <div class="metric"><strong>P0</strong>Hardening wajib</div>
+    <div class="metric"><strong>PHP 8.1</strong>Runtime lokal</div>
+  </div>
+  <div class="callout good"><b>Yang sudah bagus:</b> konsep modular public/admin sudah terbentuk; developer/administrator sudah dipisah; setting dinamis tersedia; password sudah memakai <span class="code">password_hash/password_verify</span>; CAPTCHA, login lock, user unit, public front switch, dan sample upload sudah mulai terintegrasi.</div>
+  <div class="callout warn"><b>Kesimpulan cepat:</b> BaseFW layak menjadi framework development internal. Untuk production, perlu patch P0 lebih dulu: module dispatch, SQL prepared statement, session/cookie, file sensitive protection, dan upload hardening.</div>
+  <table>
+    <tr><th>Area</th><th>Status</th><th>Catatan</th></tr>
+    <tr><td>Bug aplikasi</td><td><span class="badge medium">Medium</span></td><td>UI/runtime Sneat sudah membaik, tetapi generator dan modul lama perlu regression test setelah generate ulang.</td></tr>
+    <tr><td>Keamanan</td><td><span class="badge high">High Risk</span></td><td>Risiko utama: dynamic require, SQL interpolation, token sesi, cookie flags, dan file sensitif di webroot.</td></tr>
+    <tr><td>Runtime readiness</td><td><span class="badge medium">Sedang</span></td><td>PHP 8.1 dan MySQL 8 berjalan lokal; butuh konfigurasi production dan pruning dependency lama.</td></tr>
+    <tr><td>Arsitektur framework</td><td><span class="badge low">Baik</span></td><td>Arah modular, setting, public/admin, user unit, dan generator sudah cocok untuk base framework.</td></tr>
+  </table>
+  <div class="footer"><span>BaseFW Audit</span><span>1</span></div>
+</section>
+
+<section class="page">
+  <h2>Temuan Prioritas</h2>
+  <table>
+    <tr><th style="width:7%">No</th><th style="width:14%">Severity</th><th style="width:27%">Temuan</th><th style="width:28%">Dampak</th><th style="width:24%">Rekomendasi</th></tr>
+    <tr><td>1</td><td><span class="badge critical">Critical</span></td><td><b>Dynamic module include</b><br><span class="small">service.php memuat <span class="code">modules/$Module/$Module.php</span> dari request.</span></td><td>Risiko path traversal, pemanggilan class tidak sah, atau bypass pola module.</td><td>Resolve module dari DB/allowlist, regex class, realpath guard, dan batasi PUBLIC action.</td></tr>
+    <tr><td>2</td><td><span class="badge high">High</span></td><td><b>SQL interpolation di otoritas</b><br><span class="small">UserOtoritas.php dan class.os.php masih banyak query concat.</span></td><td>User admin terbatas dapat mengeksploitasi izin/menu/otoritas.</td><td>Refactor ke prepared statement untuk semua request/session input.</td></tr>
+    <tr><td>3</td><td><span class="badge high">High</span></td><td><b>Session token & cookie belum hardened</b></td><td>Session hijacking/fixation lebih mudah; token berpotensi bocor.</td><td>Gunakan <span class="code">random_bytes</span>, cookie HttpOnly/Secure/SameSite, dan stop token di URL.</td></tr>
+    <tr><td>4</td><td><span class="badge high">High</span></td><td><b>File sensitif & legacy endpoint</b></td><td>Dump DB, migration, contoh library, atau upload script lama bisa terakses.</td><td>Deny rules di .htaccess, pindah file sensitif, nonaktifkan legacy upload.</td></tr>
+    <tr><td>5</td><td><span class="badge medium">Medium</span></td><td><b>Upload hardening belum lengkap</b></td><td>Validasi extension saja belum cukup untuk file berbahaya.</td><td>MIME sniffing, random filename, private storage, blok PHP execution.</td></tr>
+    <tr><td>6</td><td><span class="badge medium">Medium</span></td><td><b>Developer mode aktif</b></td><td>Generator/code module terbuka bila setting lupa dimatikan saat production.</td><td>Set <span class="code">developer_mode_enabled=0</span> untuk production.</td></tr>
+    <tr><td>7</td><td><span class="badge medium">Medium</span></td><td><b>Perubahan belum dikomit</b></td><td>Sulit rollback dan tracing regression.</td><td>Commit baseline, lalu patch P0 dalam commit terpisah.</td></tr>
+  </table>
+  <div class="footer"><span>BaseFW Audit</span><span>2</span></div>
+</section>
+
+<section class="page">
+  <h2>Detail Keamanan</h2>
+  <h3>1. Dynamic dispatch di service.php</h3>
+  <div class="callout danger">Pola <span class="code">require_once "./modules/$Module/$Module.php"</span> harus menjadi prioritas tertinggi. Endpoint service menerima request langsung, sehingga module loading sebaiknya selalu berasal dari module_id resmi di tabel <span class="code">modules</span>, bukan class mentah dari request.</div>
+  <ul>
+    <li>Validasi module_id dengan allowlist database.</li>
+    <li>Validasi nama class/folder dengan regex ketat: huruf, angka, underscore.</li>
+    <li>Gunakan <span class="code">realpath</span> dan pastikan path berada di folder modules.</li>
+    <li><span class="code">PUBLIC</span> action perlu whitelist per modul, bukan bebas dari request.</li>
+  </ul>
+  <h3>2. SQL injection surface</h3>
+  <div class="callout warn">Area paling perlu dibersihkan: <span class="code">UserOtoritas.php</span>, <span class="code">class.os.php</span>, <span class="code">class.module.php</span>, dan modul legacy yang masih memakai query string interpolation. Modul otoritas bernilai tinggi, jadi admin-only tetap perlu aman.</div>
+  <ul>
+    <li>Ubah semua input request/session/module/group/action menjadi prepared statement.</li>
+    <li>Untuk limit/offset, casting integer wajib sebelum query.</li>
+    <li>Mass insert/delete permission sebaiknya memakai transaksi.</li>
+  </ul>
+  <h3>3. Session dan cookie</h3>
+  <div class="callout warn">Login sudah memakai password hash modern. Titik lemah sekarang ada di token sesi <span class="code">md5(uniqid(rand(), true))</span>, cookie tanpa flag keamanan, dan dukungan <span class="code">session_id</span> via URL untuk skenario SSO.</div>
+  <ul>
+    <li>Ganti token ke <span class="code">bin2hex(random_bytes(32))</span>.</li>
+    <li>Set cookie options: HttpOnly, Secure saat HTTPS, SameSite Lax/Strict.</li>
+    <li>Hilangkan session token di parameter URL kecuali ada SSO formal dengan token sekali pakai.</li>
+  </ul>
+  <div class="footer"><span>BaseFW Audit</span><span>3</span></div>
+</section>
+
+<section class="page">
+  <h2>Bug & Runtime Readiness</h2>
+  <table>
+    <tr><th>Area</th><th>Catatan Audit</th></tr>
+    <tr><td>CRUD Generator</td><td>Sudah diarahkan ke pola Sneat dan DataTables server-side. Perlu regression test pada table dengan primary key <span class="code">id</span> dan table tanpa <span class="code">id</span> seperti setting.</td></tr>
+    <tr><td>Setting Aplikasi</td><td>Sudah menjadi tab form GUI friendly. Pastikan admin setting dan developer raw setting punya otoritas yang berbeda.</td></tr>
+    <tr><td>User Management</td><td>Password policy backend sudah ada. Fitur lihat password sementara boleh untuk input, tetapi jangan pernah menampilkan password tersimpan.</td></tr>
+    <tr><td>Login Lock</td><td>Sudah configurable: <span class="code">login_max_failed_attempts=3</span> dan <span class="code">login_lock_minutes=15</span>. Desain final perlu dipastikan: lock berbasis username, IP, atau kombinasi.</td></tr>
+    <tr><td>Sample Upload</td><td>Sudah memakai <span class="code">SettingsHelper::validateFileUpload()</span> dan path delete guard. Perlu MIME sniffing dan blok eksekusi script di folder upload.</td></tr>
+    <tr><td>Library PDF lokal</td><td>TCPDF lokal gagal di PHP 8.1 karena syntax offset kurung kurawal lama. Ini tanda dependency lama perlu diaudit/diperbarui.</td></tr>
+    <tr><td>Dependency lama</td><td>SmartAdmin/AdminLTE remnants, contoh mPDF/TCPDF, CKEditor samples, dan asset lama perlu dipangkas atau diblok untuk production.</td></tr>
+  </table>
+  <div class="grid-2">
+    <div class="callout"><b>Runtime lokal:</b><br>PHP CLI 8.1.10 dan MySQL context 8.0.30 terdeteksi.</div>
+    <div class="callout warn"><b>Production config:</b><br>Matikan display_errors, pakai HTTPS, batasi permission folder, dan siapkan backup/restore.</div>
+  </div>
+  <div class="footer"><span>BaseFW Audit</span><span>4</span></div>
+</section>
+
+<section class="page">
+  <h2>Roadmap Perbaikan</h2>
+  <table>
+    <tr><th style="width:16%">Prioritas</th><th>Pekerjaan</th></tr>
+    <tr><td><span class="badge critical">P0</span></td><td>Hardening <span class="code">service.php</span> dynamic module include; prepared statement untuk UserOtoritas/class.os; token sesi <span class="code">random_bytes</span> + cookie flags; deny file sensitif lewat .htaccess; matikan developer mode di production; blok PHP execution di upload.</td></tr>
+    <tr><td><span class="badge high">P1</span></td><td>CSRF token untuk form admin; rate limit public endpoint; MIME sniffing upload; migration runner; regression test CRUD generator; audit dependency lama dan folder contoh/demo.</td></tr>
+    <tr><td><span class="badge medium">P2</span></td><td>Security headers; dashboard monitoring lock login; role superadmin formal; standard module contract; dokumentasi build/deploy; UI QA semua modul Sneat.</td></tr>
+  </table>
+  <h2>Bukti Audit Singkat</h2>
+  <table>
+    <tr><th>Item</th><th>Hasil</th></tr>
+    <tr><td>Setting penting</td><td><span class="code">captcha_enabled=1</span>, <span class="code">developer_mode_enabled=1</span>, <span class="code">login_max_failed_attempts=3</span>, <span class="code">login_lock_minutes=15</span>, <span class="code">public_front_enabled=1</span>, <span class="code">session_idle_timeout_minutes=90</span>, <span class="code">user_unit_enabled=1</span>.</td></tr>
+    <tr><td>Module utama</td><td>Dashboard, UserManagement, UserOtoritas, Setting, settingsAplikasi, LoginLock, Post, CrudGenerator, CodeModule, SampleUpload.</td></tr>
+    <tr><td>Perubahan belum commit</td><td><span class="code">app/util.js</span>, <span class="code">basefw.sql</span>, <span class="code">index.php</span>, <span class="code">SettingsHelper</span>, <span class="code">class.module</span>, <span class="code">class.os</span>, UserOtoritas, settingsAplikasi, service.php, template Sneat, migrations, SampleUpload.</td></tr>
+    <tr><td>Catatan token URL</td><td><span class="code">class.os.php</span> masih menerima <span class="code">session_id</span> via URL untuk SSO. Ini perlu dievaluasi karena ketentuan aplikasi tidak boleh mengungkap token sesi di parameter URL.</td></tr>
+  </table>
+  <div class="callout"><b>Rekomendasi keputusan:</b> jangan freeze sebagai base framework production sebelum P0 selesai. Untuk development internal dan pembuatan modul baru, pondasinya sudah masuk akal dan arah arsitekturnya sehat.</div>
+  <div class="footer"><span>BaseFW Audit</span><span>5</span></div>
+</section>
+</body>
+</html>

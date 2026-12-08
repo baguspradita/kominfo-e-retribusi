@@ -1,0 +1,271 @@
+<div class="{{module_id_class}} user-management-view">
+    <div class="row g-3">
+        <div class="col-md-9">
+            <div class="user-card user-list-card">
+                <div class="user-toolbar">
+                    <div>
+                        <h5 class="mb-1">Manajemen User</h5>
+                        <small class="text-muted">Scope: <span class="current-scope">Semua User</span></small>
+                    </div>
+                    <div class="user-toolbar-actions dt-toolbar">
+                        <button type="button" class="btn btn-sm btn-primary add-user disabled">
+                            <i class="bx bx-plus me-1"></i> Tambah User
+                        </button>
+                        <button type="button" class="btn btn-sm btn-label-secondary refresh-user" title="Refresh">
+                            <i class="bx bx-refresh"></i>
+                        </button>
+                        <div class="input-group input-group-sm">
+                            <span class="input-group-text"><i class="bx bx-search"></i></span>
+                            <input type="text" name="table_search" class="form-control search-user" placeholder="Filter user">
+                        </div>
+                    </div>
+                </div>
+                <div class="user-summary">
+                    <div class="summary-tile summary-total">
+                        <span class="summary-icon"><i class="bx bx-user"></i></span>
+                        <span>
+                            <strong class="total-users">0</strong>
+                            <small>Total User</small>
+                        </span>
+                    </div>
+                    <div class="summary-tile summary-active">
+                        <span class="summary-icon"><i class="bx bx-check"></i></span>
+                        <span>
+                            <strong class="active-users">0</strong>
+                            <small>User Aktif</small>
+                        </span>
+                    </div>
+                    <div class="summary-tile summary-scope">
+                        <span class="summary-icon"><i class="bx bx-filter"></i></span>
+                        <span>
+                            <strong class="scope-users">Semua</strong>
+                            <small>Filter Group</small>
+                        </span>
+                    </div>
+                </div>
+                <div class="table-responsive">
+                <table class="table table-users table-striped table-hover"></table>
+            </div>
+                <div class="overlay">
+                    <div class="spinner-border text-primary" role="status"><span class="visually-hidden">Loading...</span></div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="user-card group-panel">
+                <div class="group-panel-header">
+                    <div>
+                        <h5 class="mb-1">Groups</h5>
+                        <small><span class="group-total">0</span> group tersedia</small>
+                    </div>
+                    <div class="group-actions">
+                        <button type="button" class="btn btn-sm btn-label-primary all-users-filter" title="Semua user"><i class="bx bx-user"></i></button>
+                        <button type="button" class="btn btn-sm btn-primary add-group" title="Tambah group"><i class="bx bx-plus"></i></button>
+                        <button type="button" class="btn btn-sm btn-label-success edit-group disabled" title="Edit group"><i class="bx bx-edit"></i></button>
+                        <button type="button" class="btn btn-sm btn-label-danger delete-group disabled" title="Hapus group"><i class="bx bx-x"></i></button>
+                    </div>
+                </div>
+                <div class="group-filter">
+                    <input type="text" class="form-control search-group" placeholder="Filter group...">
+                </div>
+                <div class="group-list"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="myModal" class="modal fade" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-md modal-dialog-scrollable">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="myModalLabel">User</h5>
+                <button type="button" class="btn-close" data-dismiss="modal" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form data-bs-toggle="validator" class="form-user" id="form-user" name="form-user">
+                    <input type="hidden" class="form-control" name="flag" id="flag">
+                    <input type="hidden" class="form-control" name="uid" id="uid">
+                    <input type="hidden" class="form-control group-id" name="group_id" id="group-id">
+
+                    <div class="form-group existing-user-row">
+                        <label class="col-sm-4">Tambah User Terdaftar</label>
+                        <div class="col-sm-6 ui-widget">
+                            <select class="user_terdaftar form-control" name="user_terdaftar" id="user_terdaftar"></select>
+                        </div>
+                        <div class="col-sm-2">
+                            <button type="button" class="btn btn-primary" id="btAddUser"><i class="bx bx-plus"></i></button>
+                        </div>
+                    </div>
+                    <hr class="existing-user-row">
+                    <div class="form-group">
+                        <label class="col-sm-4">Username</label>
+                        <div class="col-sm-8 ui-widget">
+                            <input type="text" class="username form-control" name="username" id="username" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="col-sm-4">Nama</label>
+                        <div class="col-sm-8">
+                            <input type="text" class="nama form-control" name="nama" id="name" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="col-sm-4">Email</label>
+                        <div class="col-sm-8">
+                            <input type="email" class="form-control" name="email" id="email" data-error="Format email salah" required>
+                            <div class="help-block with-errors"></div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="col-sm-4">No HP</label>
+                        <div class="col-sm-8">
+                            <input type="text" class="form-control" name="nohp" id="nohp" maxlength="16" placeholder="Contoh: 08123456789">
+                            <div class="help-block with-errors"></div>
+                        </div>
+                    </div>
+                    <div class="form-group password-row">
+                        <label class="col-sm-4">Password</label>
+                        <div class="col-sm-8">
+                            <div class="input-group">
+                                <input type="password" minlength="8" class="form-control password" name="password" id="password" data-error="Password belum memenuhi syarat">
+                                <span class="input-group-text p-0">
+                                    <button type="button" class="btn btn-label-secondary toggle-password" data-password-target="#password" title="Tahan untuk melihat password"><i class="bx bx-show"></i></button>
+                                </span>
+                            </div>
+                            <small class="text-muted password-rule">Minimal 8 karakter, wajib mengandung huruf besar, huruf kecil, angka, dan karakter khusus.</small>
+                            <small class="password-check-message"></small>
+                            <div class="help-block with-errors"></div>
+                        </div>
+                    </div>
+                    <div class="form-group password-row">
+                        <label class="col-sm-4">Re-type Password</label>
+                        <div class="col-sm-8">
+                            <div class="input-group">
+                                <input type="password" class="form-control password" id="inputPasswordConfirm" data-match="#password" data-match-error="Oops, password tidak cocok">
+                                <span class="input-group-text p-0">
+                                    <button type="button" class="btn btn-label-secondary toggle-password" data-password-target="#inputPasswordConfirm" title="Tahan untuk melihat password"><i class="bx bx-show"></i></button>
+                                </span>
+                            </div>
+                            <div class="help-block with-errors"></div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="col-sm-4">Aktif</label>
+                        <div class="col-sm-4">
+                            <select class="form-control" name="active" id="active">
+                                <option value="0">Tidak Aktif</option>
+                                <option value="1" selected>Aktif</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="col-sm-4">Level ID</label>
+                        <div class="col-sm-3">
+                            <input type="number" class="form-control" name="level_id" id="level_id">
+                        </div>
+                    </div>
+                    <div class="form-group user-unit-row" style="display:none">
+                        <label class="col-sm-4">Unit Kerja</label>
+                        <div class="col-sm-8">
+                            <select class="form-control id-unit-kerja" name="id_unit_kerja" id="id_unit_kerja">
+                                <option value="">-- pilih unit --</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="col-sm-4">Admin</label>
+                        <div class="col-sm-8">
+                            <input type="checkbox" value="1" name="isadmin" id="isadmin"> Is Admin
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-label-secondary" data-dismiss="modal" data-bs-dismiss="modal" style="margin-bottom: 0">Close</button>
+                <button type="button" class="btn btn-primary submit" id="submit">Save changes</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="groupModal" class="modal fade" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-md modal-dialog-scrollable">
+        <div class="modal-content group-modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title group-modal-title">Group</h5>
+                <button type="button" class="btn-close" data-dismiss="modal" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <form id="form-group">
+                <div class="modal-body">
+                    <input type="hidden" name="id" id="group-row-id">
+                    <div class="form-group">
+                        <label class="col-sm-3">Group ID</label>
+                        <div class="col-sm-9">
+                            <input type="text" class="form-control group-id-input" name="group_id" id="group-id-input" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="col-sm-3">Description</label>
+                        <div class="col-sm-9">
+                            <input type="text" class="form-control" name="description" id="group-description-input" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="col-sm-3">Aktif</label>
+                        <div class="col-sm-9">
+                            <label class="group-check">
+                                <input type="checkbox" name="active" id="group-active-input" value="1"> Aktif
+                            </label>
+                        </div>
+                    </div>
+                    <input type="hidden" name="isi_footer" id="group-footer-input">
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-label-secondary" data-dismiss="modal" data-bs-dismiss="modal"><i class="bx bx-undo"></i> Cancel</button>
+                    <button type="submit" class="btn btn-primary"><i class="bx bx-save"></i> Simpan</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<div id="passwordModal" class="modal fade" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-sm">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Update Password</h5>
+                <button type="button" class="btn-close" data-dismiss="modal" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <form id="form-password">
+                <div class="modal-body">
+                    <input type="hidden" name="user_id" id="password-user-id">
+                    <p class="text-muted password-user-name"></p>
+                    <div class="form-group">
+                        <label>Password Baru</label>
+                        <div class="input-group">
+                            <input type="password" minlength="8" class="form-control" name="password" id="password-new" required>
+                            <span class="input-group-text p-0">
+                                <button type="button" class="btn btn-label-secondary toggle-password" data-password-target="#password-new" title="Tahan untuk melihat password"><i class="bx bx-show"></i></button>
+                            </span>
+                        </div>
+                        <small class="text-muted password-rule">Minimal 8 karakter, wajib mengandung huruf besar, huruf kecil, angka, dan karakter khusus.</small>
+                        <small class="password-check-message"></small>
+                    </div>
+                    <div class="form-group">
+                        <label>Konfirmasi Password</label>
+                        <div class="input-group">
+                            <input type="password" class="form-control" id="password-confirm" required>
+                            <span class="input-group-text p-0">
+                                <button type="button" class="btn btn-label-secondary toggle-password" data-password-target="#password-confirm" title="Tahan untuk melihat password"><i class="bx bx-show"></i></button>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-label-secondary" data-dismiss="modal" data-bs-dismiss="modal">Batal</button>
+                    <button type="submit" class="btn btn-label-warning">Update Password</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

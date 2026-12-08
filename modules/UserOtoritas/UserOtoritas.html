@@ -1,0 +1,89 @@
+<div class="{{module_id_class}} user-otoritas-view">
+    <div class="row g-3">
+        <div class="col-lg-3 col-md-4">
+            <div class="otoritas-card group-panel">
+                <div class="otoritas-panel-header">
+                    <div>
+                        <h5>Group</h5>
+                        <small>Pilih group untuk mengatur otoritas</small>
+                    </div>
+                    <span class="badge bg-label-primary group-total">{{group_total}}</span>
+                </div>
+                <div class="otoritas-filter">
+                    <div class="input-group">
+                        <span class="input-group-text"><i class="bx bx-search"></i></span>
+                        <input type="text" class="form-control search-group" placeholder="Filter group...">
+                    </div>
+                </div>
+                <div class="group-menu">
+                    {{#users}}
+                    <button type="button" class="group-list-item" data-gid="{{group_id}}" data-name="{{text}}">
+                        <span class="group-icon"><i class="bx bx-group"></i></span>
+                        <span class="group-text">
+                            <strong>{{text}}</strong>
+                            <small>{{group_id}}</small>
+                        </span>
+                        <span class="badge bg-label-info">{{user_count}}</span>
+                    </button>
+                    {{/users}}
+                    {{^users}}
+                    <div class="empty-state">Belum ada group aktif.</div>
+                    {{/users}}
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-9 col-md-8">
+            <div class="otoritas-card authority-panel">
+                <div class="otoritas-toolbar">
+                    <div>
+                        <h5>Otoritas Module</h5>
+                        <small>Scope: <span class="current-group">Pilih group</span></small>
+                    </div>
+                    <div class="otoritas-actions">
+                        <button type="button" class="btn btn-label-secondary btn-sm refresh-oto">
+                            <i class="bx bx-refresh"></i>
+                            Refresh
+                        </button>
+                        <button type="button" class="btn btn-primary btn-sm simpan-oto">
+                            <i class="bx bx-save"></i>
+                            Simpan
+                        </button>
+                    </div>
+                </div>
+
+                <div class="otoritas-filter">
+                    <div class="input-group">
+                        <span class="input-group-text"><i class="bx bx-search"></i></span>
+                        <input type="text" class="form-control search-oto" placeholder="Cari module atau aksi...">
+                    </div>
+                </div>
+
+                <div class="table-otoritas">
+                    {{#oto}}
+                    {{#new_module}}
+                    <div class="uo-module {{module_id}}" data-module-text="{{name}} {{module_id}}">
+                        <label class="form-check module-check">
+                            <input class="form-check-input" type="checkbox" data-id="{{module_id}}">
+                            <span class="form-check-label">
+                                <strong>{{name}}</strong>
+                                <small>{{module_id}}</small>
+                            </span>
+                        </label>
+                    </div>
+                    {{/new_module}}
+                    <div class="uo-action {{module_id}}">
+                        <label class="form-check action-check">
+                            <input class="form-check-input {{module_id}}_{{action_id}}" type="checkbox" data-mid="{{module_id}}" data-acid="{{action_id}}">
+                            <span class="form-check-label">
+                                <strong>{{option}}_{{action}}</strong>
+                                <small>{{action_desc}}</small>
+                            </span>
+                        </label>
+                    </div>
+                    {{/oto}}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

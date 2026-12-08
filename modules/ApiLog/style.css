@@ -1,0 +1,22 @@
+/* ApiLog — style module (tabel & kontrol mengikuti skin global app/datatable.css) */
+.api-log-view { color: #566a7f; }
+.api-log-summary { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .75rem; padding: 1rem; }
+.api-log-summary .summary-box { background: #fff; border: 1px solid #e7e7ff; border-radius: .5rem; padding: .9rem 1rem; box-shadow: 0 .125rem .375rem rgba(67, 89, 113, .08); }
+.api-log-summary strong { display: block; font-size: 1.45rem; line-height: 1; color: #384551; }
+.api-log-summary span { color: #8592a3; font-size: .82rem; }
+.api-log-summary .summary-primary { border-left: 4px solid #696cff; }
+.api-log-summary .summary-success { border-left: 4px solid #71dd37; }
+.api-log-summary .summary-danger { border-left: 4px solid #ff3e1d; }
+.api-log-summary .summary-info { border-left: 4px solid #03c3ec; }
+.api-log-view code { color: #566a7f; background: #f5f5f9; padding: .15rem .35rem; border-radius: .25rem; }
+.api-log-view .ua-text { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.api-log-view .overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+}
+.api-log-view .card {
+    position: relative;
+}
+@media (max-width: 992px) { .api-log-summary { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 768px) { .api-log-summary { grid-template-columns: 1fr; } }

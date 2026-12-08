@@ -1,0 +1,36 @@
+<div class="{{module_id_class}} catatan-pembayaran-view">
+    <div class="card mb-3">
+        <div class="card-header d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3">
+            <div>
+                <h5 class="mb-0"><i class="bx bx-receipt me-2"></i>Catatan Pembayaran Rusunawa</h5>
+                <small class="text-muted">Cetak surat catatan pembayaran per kode tagihan bank.</small>
+            </div>
+            <div class="overlay d-none">
+                <div class="spinner-border text-primary" role="status"><span class="visually-hidden">Loading...</span></div>
+            </div>
+        </div>
+        <div class="card-body">
+            <form class="form-horizontal row g-3" id="form-search">
+                <div class="col-md-4">
+                    <label for="kode_tagihan" class="form-label fw-semibold">Kode Tagihan Bank <span class="text-danger">*</span></label>
+                    <input type="text" name="kode_tagihan" id="kode_tagihan" class="form-control" placeholder="Kode tagihan" required>
+                </div>
+                <div class="col-md-2">
+                    <label for="tahun" class="form-label fw-semibold">Tahun</label>
+                    <input type="text" name="tahun" id="tahun" class="form-control yearpicker" placeholder="Tahun">
+                </div>
+                <div class="col-md-3">
+                    <label for="invoice_id" class="form-label fw-semibold">Invoice ID</label>
+                    <input type="text" name="invoice_id" id="invoice_id" class="form-control" placeholder="Invoice ID">
+                </div>
+                <div class="col-md-2 d-flex align-items-end">
+                    <button type="button" class="btn btn-primary w-100" id="btnTampil">
+                        <i class="bx bx-search me-1"></i> Tampilkan
+                    </button>
+                </div>
+            </form>
+            <hr>
+            <div id="body" class="body"></div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,12 @@
+/* ApiClient — style module (tabel & kontrol mengikuti skin global app/datatable.css) */
+.api-client-view { color: #566a7f; }
+.api-key-value { font-family: Consolas, monospace; word-break: break-all; color: #384551; }
+.api-tabs { margin-bottom: 1rem; }
+.api-client-view .overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+}
+.api-client-view .card {
+    position: relative;
+}

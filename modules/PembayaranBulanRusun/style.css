@@ -1,0 +1,30 @@
+/* PembayaranBulanRusun — custom styles */
+
+.table-pembayaran-rusun th {
+    white-space: nowrap;
+    font-size: 0.8rem;
+}
+
+.table-pembayaran-rusun td {
+    font-size: 0.85rem;
+    vertical-align: middle;
+}
+
+#notif .alert {
+    margin-bottom: 0;
+}
+
+@media print {
+    .card-header,
+    .btn,
+    .overlay {
+        display: none !important;
+    }
+    .card {
+        border: none !important;
+        box-shadow: none !important;
+    }
+    .card-body {
+        padding: 0 !important;
+    }
+}

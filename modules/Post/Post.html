@@ -1,0 +1,107 @@
+<div class="{{module_id_class}} post-module">
+  <div class="card post-shell">
+    <div class="card-header d-flex align-items-center justify-content-between gap-3">
+      <div>
+        <h5 class="mb-0">Post / Berita</h5>
+        <small class="text-muted">Kelola konten publik dan komentar pembaca.</small>
+      </div>
+      <div class="post-header-actions">
+        <button type="button" class="btn btn-primary btn-sm btn-new-post"><i class="bx bx-plus"></i> Post Baru</button>
+      </div>
+    </div>
+    <div class="card-body">
+      <ul class="nav nav-pills post-tabs" role="tablist">
+        <li class="nav-item" role="presentation">
+          <button type="button" class="nav-link active" data-bs-toggle="tab" data-bs-target="#post-list-panel" role="tab">Daftar Post</button>
+        </li>
+        <li class="nav-item" role="presentation">
+          <button type="button" class="nav-link" data-bs-toggle="tab" data-bs-target="#post-form-panel" role="tab">Editor</button>
+        </li>
+        <li class="nav-item" role="presentation">
+          <button type="button" class="nav-link" data-bs-toggle="tab" data-bs-target="#comment-panel" role="tab">Komentar</button>
+        </li>
+        <li class="nav-item" role="presentation">
+          <button type="button" class="nav-link" data-bs-toggle="tab" data-bs-target="#post-setting-panel" role="tab">Setting</button>
+        </li>
+      </ul>
+
+      <div class="tab-content post-tab-content">
+        <div class="tab-pane fade show active" id="post-list-panel" role="tabpanel">
+          <div class="post-toolbar">
+            <div class="post-search-wrap">
+              <div class="input-group input-group-sm">
+                <span class="input-group-text"><i class="bx bx-search"></i></span>
+                <input type="text" class="form-control post-search" placeholder="Filter judul/status">
+              </div>
+            </div>
+            <div>
+              <button type="button" class="btn btn-sm btn-label-secondary btn-refresh-post"><i class="bx bx-refresh"></i> Refresh</button>
+            </div>
+          </div>
+          <div class="table-responsive text-nowrap">
+            <table class="table table-hover table-posts table-striped"></table>
+          </div>
+        </div>
+
+        <div class="tab-pane fade" id="post-form-panel" role="tabpanel">
+          <form class="form-post">
+            <input type="hidden" name="id" class="post-id">
+            <div class="row g-4">
+              <div class="col-md-8">
+                <div class="form-group">
+                  <label class="form-label">Judul</label>
+                  <input type="text" name="title" class="form-control post-title">
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Slug</label>
+                  <input type="text" name="slug" class="form-control post-slug" placeholder="otomatis dari judul jika kosong">
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Konten</label>
+                  <textarea name="content" class="form-control post-content" rows="14"></textarea>
+                </div>
+              </div>
+              <div class="col-md-4">
+                <div class="post-side-panel">
+                  <div class="form-group">
+                    <label class="form-label">Status</label>
+                    <select name="status" class="form-control post-status">
+                      <option value="draft">Draft</option>
+                      <option value="published">Published</option>
+                    </select>
+                  </div>
+                  <div class="form-check mb-3">
+                    <input type="checkbox" class="form-check-input post-allow-comments" id="post-allow-comments" value="1" checked>
+                    <label class="form-check-label" for="post-allow-comments">Izinkan komentar untuk post ini</label>
+                  </div>
+                  <div class="form-group post-form-actions">
+                    <button type="submit" class="btn btn-primary"><i class="bx bx-save"></i> Simpan</button>
+                    <button type="button" class="btn btn-label-secondary btn-cancel-post">Batal</button>
+                  </div>
+                  <div class="alert post-editor-msg" style="display:none"></div>
+                </div>
+              </div>
+            </div>
+          </form>
+        </div>
+
+        <div class="tab-pane fade" id="comment-panel" role="tabpanel">
+          <div class="table-responsive">
+            <table class="table table-hover table-comments table-striped"></table>
+          </div>
+        </div>
+
+        <div class="tab-pane fade" id="post-setting-panel" role="tabpanel">
+          <form class="form-post-setting post-setting-card">
+            <div class="form-check form-switch mb-3">
+              <input type="checkbox" class="form-check-input setting-comments-enabled" id="setting-comments-enabled" value="1">
+              <label class="form-check-label" for="setting-comments-enabled">Aktifkan komentar public secara global</label>
+            </div>
+            <button type="submit" class="btn btn-primary"><i class="bx bx-save"></i> Simpan Setting</button>
+            <div class="alert setting-msg" style="display:none;margin-top:15px"></div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <title>Data Pegawai</title>
+    <meta name="description" content="Data Pegawai">
+    <meta name="author" content="eretribusi">
+</head>
+
+<body>
+    <div style="text-align:center; padding-bottom: 8px;">
+        <div style="float: left;">
+            <img src="logo.jpg"  width="77" height="90" />
+        </div>
+        <div>
+            <h3 style="text-align:center;margin:0;font-size:14pt">
+                PEMERINTAH KABUPATEN SLEMAN
+            </h3>
+            <h6 style="text-align:center;margin:0;font-size:16pt">
+                BADAN KEUANGAN DAN ASET DAERAH
+            </h6>
+            <div style="text-align:center; font-size:12pt; padding-bottom: 2px;">
+                Alamat : Jalan Parasamya No.05, Tridadi, Sleman, Daerah Istimewa Yogyakarta 55511
+                <br> Telp/Fax. (0274) 867248, (PABX) (0274) 868405 ext.1323, 1415
+            </div>
+        </div>
+    </div>
+    <table width="100%">
+        <tr>
+            <td style="border:1px solid #000; border-left: none; border-right: none;"></td>
+        </tr>
+    </table>
+    <br/>
+    <div style="text-align:center;font-size:13pt;font-weight:bold; text-transform: uppercase;">
+        SURAT CATATAN PEMBAYARAN
+    </div>
+    <div class="box-body">
+        <div>
+            <table>
+                <tr>
+                    <td>Kode Bayar</td>
+                    <td>:</td>
+                    <td>{{nop}}</td>
+                </tr>
+                <tr>
+                    <td>Alamat</td>
+                    <td>:</td>
+                    <td>{{alamat}}</td>
+                </tr>
+                <tr>
+                    <td>Nama WP SPPT</td>
+                    <td>:</td>
+                    <td>{{nama}}</td>
+                </tr>
+            </table>
+        </div>
+        <table class="responstable">
+            <thead>
+                <tr>
+                    <th>No</th>
+                    <th>Tahun</th>
+                    <th>Bulan</th>
+                    <th>PBB</th>
+                    <th>Jumlah Bayar</th>
+                    <th>Tanggal Bayar</th>
+                    <th>Bank</th>
+                </tr>
+            </thead>
+            <tbody>
+                {{#value}}
+                <tr>
+                    <td>{{nomor}}</td>
+                    <td style="text-align:center;" >{{tahun}}</td>
+                    <td style="text-align:center;">{{bulan}}</td>
+                    <td style="text-align:right;">{{pbb}}</td>
+                    <td style="text-align:right;">{{jml_bayar}}</td>
+                    <td style="text-align:center;">{{tgl_bayar}}</td>
+                    <td style="text-align:center;">{{bank}}</td>
+                </tr>
+                {{/value}}
+            </tbody>
+            <tfoot>
+            </tfoot>
+        </table>
+    </div>
+</body>
+
+</html>

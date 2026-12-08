@@ -1,0 +1,29 @@
+.crud-generator .card {
+    position: relative;
+}
+
+.crud-generator .select2-container {
+    width: 100% !important;
+}
+
+.crud-generator .select2-container .select2-choice,
+.crud-generator .select2-container .select2-choices {
+    min-height: 38px;
+    border-color: #d9dee3;
+    border-radius: 0.375rem;
+    background: #fff;
+}
+
+.crud-generator .form-check-input {
+    cursor: pointer;
+}
+
+.crud-generator .overlay {
+    position: absolute;
+    inset: 0;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.72);
+    z-index: 5;
+}

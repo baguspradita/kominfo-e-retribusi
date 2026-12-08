@@ -1,0 +1,81 @@
+/* LapPiutangRusunawa — Sneat style overrides */
+
+.lap-piutang-rusunawa-view .card {
+    border-radius: 0.75rem;
+    box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.08);
+}
+
+.lap-piutang-rusunawa-view .card-header {
+    background-color: #fff;
+    border-bottom: 1px solid #e9ecef;
+    border-radius: 0.75rem 0.75rem 0 0 !important;
+}
+
+.lap-piutang-rusunawa-view .form-label.fw-semibold {
+    color: #344767;
+    font-size: 0.8125rem;
+}
+
+.lap-piutang-rusunawa-view .form-control,
+.lap-piutang-rusunawa-view .form-select {
+    border-radius: 0.5rem;
+    border: 1px solid #d9d9e9;
+    font-size: 0.875rem;
+}
+
+.lap-piutang-rusunawa-view .form-control:focus,
+.lap-piutang-rusunawa-view .form-select:focus {
+    border-color: #6f42c1;
+    box-shadow: 0 0 0 0.2rem rgba(111, 66, 193, 0.15);
+}
+
+.lap-piutang-rusunawa-view .btn {
+    border-radius: 0.5rem;
+    font-weight: 500;
+}
+
+.lap-piutang-rusunawa-view .btn-success {
+    background-color: #28c76f;
+    border-color: #28c76f;
+}
+
+.lap-piutang-rusunawa-view .btn-danger {
+    background-color: #ea5455;
+    border-color: #ea5455;
+}
+
+.lap-piutang-rusunawa-view .jsgrid-table {
+    width: 100%;
+}
+
+.lap-piutang-rusunawa-view .jsgrid-header-row > .jsgrid-header-cell {
+    background-color: var(--bs-gray-100);
+    color: var(--bs-gray-900);
+    font-weight: 600;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.lap-piutang-rusunawa-view .jsgrid-row > .jsgrid-cell {
+    font-size: 0.8125rem;
+    vertical-align: middle;
+}
+
+.lap-piutang-rusunawa-view .jsgrid-alt-row > .jsgrid-cell {
+    background-color: #f8f7fa;
+}
+
+.lap-piutang-rusunawa-view .overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(255, 255, 255, 0.8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+    border-radius: 0.75rem;
+}

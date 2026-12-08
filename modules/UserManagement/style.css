@@ -1,0 +1,467 @@
+.mod-usermanagement {
+    color: #334155;
+}
+
+.mod-usermanagement .row.g-3 {
+    margin-left: -8px;
+    margin-right: -8px;
+}
+
+.mod-usermanagement .row.g-3 > [class*="col-"] {
+    padding-left: 8px;
+    padding-right: 8px;
+}
+
+.mod-usermanagement .user-card {
+    position: relative;
+    min-height: 100%;
+    overflow: hidden;
+    border: 1px solid #e5e7f2;
+    border-radius: 8px;
+    background: #fff;
+    box-shadow: 0 8px 24px rgba(67, 89, 113, .08);
+}
+
+.mod-usermanagement .user-list-card::before,
+.mod-usermanagement .group-panel::before {
+    content: "";
+    display: block;
+    height: 4px;
+}
+
+.mod-usermanagement .user-list-card::before {
+    background: linear-gradient(90deg, #696cff, #03c3ec, #71dd37);
+}
+
+.mod-usermanagement .group-panel::before {
+    background: linear-gradient(90deg, #03c3ec, #71dd37);
+}
+
+.mod-usermanagement .user-toolbar,
+.mod-usermanagement .group-panel-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 16px 18px;
+    background: #fff;
+    border-bottom: 1px solid #eceef5;
+}
+
+.mod-usermanagement .user-toolbar h5,
+.mod-usermanagement .group-panel-header h5 {
+    margin: 0;
+    color: #566a7f;
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.mod-usermanagement .user-toolbar small,
+.mod-usermanagement .group-panel-header small {
+    color: #8592a3;
+    font-size: 12px;
+}
+
+.mod-usermanagement .current-scope {
+    color: #696cff;
+    font-weight: 700;
+}
+
+.mod-usermanagement .user-toolbar-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    align-items: center;
+}
+
+.mod-usermanagement .user-toolbar-actions .input-group {
+    width: min(100%, 260px);
+}
+
+.mod-usermanagement .user-toolbar-actions .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 36px;
+    border-radius: 6px;
+    font-weight: 600;
+}
+
+.mod-usermanagement .user-summary {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    padding: 16px 18px 4px;
+    background: #fff;
+}
+
+.mod-usermanagement .summary-tile {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 72px;
+    padding: 12px 14px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+}
+
+.mod-usermanagement .summary-tile strong {
+    display: block;
+    color: #384551;
+    font-size: 20px;
+    line-height: 1.1;
+}
+
+.mod-usermanagement .summary-tile small {
+    display: block;
+    margin-top: 3px;
+    color: #697a8d;
+    font-size: 12px;
+}
+
+.mod-usermanagement .summary-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 8px;
+    font-size: 16px;
+}
+
+.mod-usermanagement .summary-total {
+    background: #f0f0ff;
+    border-color: #dedeff;
+}
+
+.mod-usermanagement .summary-total .summary-icon {
+    color: #696cff;
+    background: #e7e7ff;
+}
+
+.mod-usermanagement .summary-active {
+    background: #eefbf3;
+    border-color: #d8f4e2;
+}
+
+.mod-usermanagement .summary-active .summary-icon {
+    color: #2e9f5b;
+    background: #dff7e9;
+}
+
+.mod-usermanagement .summary-scope {
+    background: #edf9fd;
+    border-color: #d5f1fb;
+}
+
+.mod-usermanagement .summary-scope .summary-icon {
+    color: #03a9d9;
+    background: #d8f4fb;
+}
+
+.mod-usermanagement .user-filterbar,
+.mod-usermanagement .group-filter {
+    padding: 14px 18px;
+    background: #fff;
+    border-bottom: 1px solid #eceef5;
+}
+
+.mod-usermanagement .group-filter {
+    padding-top: 0;
+}
+
+.mod-usermanagement .input-group-text {
+    min-width: 42px;
+    color: #696cff;
+    background: #f5f5ff;
+    border-color: #d9dee8;
+}
+
+.mod-usermanagement .form-control {
+    border-color: #d9dee8;
+    border-radius: 6px;
+    box-shadow: none;
+}
+
+.mod-usermanagement .form-control:focus {
+    border-color: #696cff;
+    box-shadow: 0 0 0 .15rem rgba(105, 108, 255, .15);
+}
+
+.mod-usermanagement .table-users {
+    padding: 0 18px 16px;
+    background: #fff;
+}
+
+.mod-usermanagement .jsgrid {
+    border: 0;
+    background: transparent;
+    font-size: 13px;
+}
+
+.mod-usermanagement .jsgrid-grid-header {
+    overflow: hidden;
+    border: 0;
+    background: #f6f7fb;
+}
+
+.mod-usermanagement .jsgrid-header-row > .jsgrid-header-cell {
+    height: 42px;
+    padding: 10px 12px;
+    color: #566a7f;
+    background: #f6f7fb;
+    border-color: #eef0f6;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.mod-usermanagement .jsgrid-grid-body {
+    border: 0;
+}
+
+.mod-usermanagement .jsgrid-cell {
+    height: 44px;
+    padding: 9px 12px;
+    color: #475569;
+    border-color: #eef0f6;
+    vertical-align: middle;
+}
+
+.mod-usermanagement .jsgrid-row > .jsgrid-cell {
+    background: #fff;
+}
+
+.mod-usermanagement .jsgrid-alt-row > .jsgrid-cell {
+    background: #fbfcff;
+}
+
+.mod-usermanagement .jsgrid-row:hover > .jsgrid-cell,
+.mod-usermanagement .jsgrid-alt-row:hover > .jsgrid-cell {
+    background: #f4f6ff;
+}
+
+.mod-usermanagement .jsgrid-row.selected > .jsgrid-cell,
+.mod-usermanagement .jsgrid-alt-row.selected > .jsgrid-cell {
+    background: #eef0ff;
+    color: #384551;
+}
+
+.mod-usermanagement .user-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.mod-usermanagement .user-actions .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    border-radius: 6px;
+    box-shadow: none;
+}
+
+.mod-usermanagement .user-actions .btn.disabled {
+    opacity: .42;
+    pointer-events: auto;
+}
+
+.mod-usermanagement .user-group-badge {
+    display: inline-flex;
+    align-items: center;
+    min-height: 22px;
+    margin: 2px 4px 2px 0;
+    padding: 2px 8px;
+    color: #696cff;
+    background: #eef0ff;
+    border: 1px solid #dedeff;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.mod-usermanagement .group-count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 28px;
+    min-height: 24px;
+    padding: 2px 8px;
+    color: #2e9f5b;
+    background: #e8fadf;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.mod-usermanagement .group-actions {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+}
+
+.mod-usermanagement .group-actions .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 30px;
+    padding: 0;
+    border-radius: 6px;
+}
+
+.mod-usermanagement .group-actions .btn.disabled {
+    opacity: .45;
+    pointer-events: auto;
+}
+
+.mod-usermanagement .group-list {
+    padding: 0 0 14px;
+    background: #fff;
+}
+
+.mod-usermanagement .group-list-item {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-template-areas:
+        "name count"
+        "meta count";
+    width: 100%;
+    min-height: 58px;
+    padding: 10px 16px 10px 20px;
+    border: 0;
+    border-bottom: 1px solid #eef0f6;
+    color: #566a7f;
+    background: #fff;
+    text-align: left;
+    transition: background-color .15s ease, color .15s ease;
+}
+
+.mod-usermanagement .group-list-item::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 4px;
+    background: transparent;
+}
+
+.mod-usermanagement .group-list-item:hover {
+    background: #f7f9ff;
+}
+
+.mod-usermanagement .group-list-item.active {
+    color: #fff;
+    background: #03a9d9;
+}
+
+.mod-usermanagement .group-list-item.active::before {
+    background: #696cff;
+}
+
+.mod-usermanagement .group-list-item.active .group-meta {
+    color: rgba(255, 255, 255, .75);
+}
+
+.mod-usermanagement .group-list-item.active .group-count {
+    color: #03a9d9;
+    background: #fff;
+}
+
+.mod-usermanagement .group-name {
+    grid-area: name;
+    align-self: end;
+    font-weight: 700;
+}
+
+.mod-usermanagement .group-meta {
+    grid-area: meta;
+    color: #8592a3;
+    font-size: 12px;
+}
+
+.mod-usermanagement .group-list-item .group-count {
+    grid-area: count;
+    align-self: center;
+}
+
+.mod-usermanagement .group-empty {
+    padding: 18px;
+    color: #8592a3;
+    text-align: center;
+}
+
+.mod-usermanagement .btn-info {
+    color: #fff;
+    background: #03c3ec;
+    border-color: #03c3ec;
+}
+
+.mod-usermanagement .btn-warning {
+    color: #fff;
+    background: #ffab00;
+    border-color: #ffab00;
+}
+
+.mod-usermanagement .btn-success {
+    color: #fff;
+    background: #71dd37;
+    border-color: #71dd37;
+}
+
+.mod-usermanagement .btn-danger {
+    color: #fff;
+    background: #ff3e1d;
+    border-color: #ff3e1d;
+}
+
+.mod-usermanagement .modal-content {
+    border: 0;
+    border-radius: 8px;
+    box-shadow: 0 12px 34px rgba(67, 89, 113, .2);
+}
+
+.mod-usermanagement .group-modal-content .modal-header {
+    color: #fff;
+    background: #5bc0de;
+}
+
+.mod-usermanagement .group-modal-content .modal-title,
+.mod-usermanagement .group-modal-content .close {
+    color: #fff;
+}
+
+.mod-usermanagement .group-check {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 34px;
+    margin: 0;
+}
+
+.mod-usermanagement .modal-header {
+    border-bottom-color: #eceef5;
+}
+
+.mod-usermanagement .modal-body .form-group {
+    margin-bottom: 12px;
+}
+
+@media (max-width: 991px) {
+    .mod-usermanagement .user-summary {
+        grid-template-columns: 1fr;
+    }
+
+    .mod-usermanagement .user-toolbar,
+    .mod-usermanagement .group-panel-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}

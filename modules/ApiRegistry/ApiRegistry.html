@@ -1,0 +1,30 @@
+<div class="{{module_id_class}} api-registry-view">
+    <div class="card">
+        <div class="card-header d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3">
+            <div>
+                <h5 class="mb-0"><i class="bx bx-registry me-2"></i>API Registry</h5>
+                <small class="text-muted">Daftar endpoint API yang terdaftar dari file routes setiap module.</small>
+            </div>
+            <div class="d-flex flex-column flex-sm-row align-items-stretch align-items-sm-center gap-2 dt-toolbar">
+                <button type="button" class="btn btn-sm btn-label-secondary refresh-registry"><i class="bx bx-refresh"></i></button>
+                <div class="input-group input-group-sm">
+                    <span class="input-group-text"><i class="bx bx-search"></i></span>
+                    <input type="text" name="table_search" class="form-control search-registry" placeholder="Filter endpoint">
+                </div>
+            </div>
+        </div>
+        <div class="card-body p-0">
+            <div class="api-registry-summary">
+                <div class="summary-box summary-primary"><strong class="endpoint-count">0</strong><span>Endpoint</span></div>
+                <div class="summary-box summary-success"><strong class="public-count">0</strong><span>Public</span></div>
+                <div class="summary-box summary-warning"><strong class="protected-count">0</strong><span>Protected</span></div>
+            </div>
+            <div class="table-responsive">
+                <table class="table table-api-registry table-striped table-hover"></table>
+            </div>
+        </div>
+        <div class="overlay">
+            <div class="spinner-border text-primary" role="status"><span class="visually-hidden">Loading...</span></div>
+        </div>
+    </div>
+</div>

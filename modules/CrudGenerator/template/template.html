@@ -1,0 +1,65 @@
+<div class="{{module_id_class}} generated-crud">
+    <div class="card">
+        <div class="card-header d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3">
+            <div>
+                <h5 class="mb-0"><!--judul-module--></h5>
+                <small class="text-muted">Kelola data modul.</small>
+            </div>
+            <div class="d-flex flex-column flex-sm-row align-items-stretch align-items-sm-center gap-2 dt-toolbar">
+                <div class="dropdown dt-export-menu" style="display:none">
+                    <button class="btn btn-sm btn-label-primary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        <i class="bx bx-export me-1"></i>
+                        <span>Export</span>
+                    </button>
+                    <div class="dropdown-menu dropdown-menu-end">
+                        <button data-export="copy" type="button" class="dropdown-item btExport"><i class="bx bx-copy me-2"></i>Copy</button>
+                        <button data-export="excel" type="button" class="dropdown-item btExport"><i class="bx bx-spreadsheet me-2"></i>Excel</button>
+                        <button data-export="pdf" type="button" class="dropdown-item btExport"><i class="bx bxs-file-pdf me-2"></i>PDF</button>
+                        <button data-export="print" type="button" class="dropdown-item btExport"><i class="bx bx-printer me-2"></i>Print</button>
+                    </div>
+                </div>
+                <button type="button" class="btn btn-sm btn-label-secondary btn-refresh" title="Refresh">
+                    <i class="bx bx-refresh"></i>
+                </button>
+                <button type="button" class="btn btn-sm btn-primary btn-add" title="Tambah Data">
+                    <i class="bx bx-plus me-1"></i>
+                    <span>Tambah</span>
+                </button>
+                <div class="input-group input-group-sm">
+                    <span class="input-group-text"><i class="bx bx-search"></i></span>
+                    <input type="text" name="table_search" class="form-control search-input" placeholder="Filter data">
+                </div>
+            </div>
+        </div>
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-generated table-striped table-hover"></table>
+            </div>
+        </div>
+        <div class="overlay">
+            <div class="spinner-border text-primary" role="status">
+                <span class="visually-hidden">Loading...</span>
+            </div>
+        </div>
+    </div>
+
+    <div id="myModal" class="modal fade" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-scrollable">
+            <div class="modal-content">
+                <div class="modal-header bg-label-primary">
+                    <h5 class="modal-title"><i class="bx bx-plus me-2"></i><span class="modal-title-text">Tambah Data</span></h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <form id="form_input">
+                    <div class="modal-body">
+                        <!--form-input-field-->
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-label-secondary" data-bs-dismiss="modal"><i class="bx bx-x me-1"></i> Batal</button>
+                        <button type="submit" class="btSimpan btn btn-primary"><i class="bx bx-save me-1"></i> Simpan</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

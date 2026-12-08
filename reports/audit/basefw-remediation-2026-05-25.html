@@ -1,0 +1,64 @@
+﻿<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Laporan Remediasi BaseFW - 25 Mei 2026</title>
+<style>
+@page { size: A4; margin: 16mm 14mm; }
+body { font-family: Segoe UI, Arial, sans-serif; color:#172033; margin:0; background:#f6f8fb; font-size:12px; line-height:1.55; }
+.page { width:210mm; min-height:297mm; margin:0 auto; padding:18mm 15mm; background:#fff; page-break-after:always; }
+.page:last-child { page-break-after:auto; }
+h1 { font-size:34px; margin:0 0 8px; color:#0f172a; }
+h2 { font-size:20px; margin:22px 0 10px; color:#0f172a; }
+h3 { font-size:14px; margin:14px 0 6px; }
+.lead { font-size:15px; color:#475569; max-width:150mm; }
+.cover { border-left:8px solid #2563eb; background:#eff6ff; padding:18px; border-radius:16px; }
+.badge { display:inline-block; border-radius:999px; padding:3px 9px; color:#fff; font-weight:700; font-size:10px; }
+.ok { background:#16a34a; } .high { background:#dc2626; } .medium { background:#f59e0b; color:#201000; } .info { background:#2563eb; }
+table { width:100%; border-collapse:collapse; margin:10px 0 16px; }
+th { background:#e0f2fe; border:1px solid #cbd5e1; padding:8px; text-align:left; }
+td { border:1px solid #e2e8f0; padding:8px; vertical-align:top; }
+.callout { border:1px solid #bfdbfe; background:#eff6ff; border-radius:12px; padding:12px; margin:12px 0; }
+.warn { border-color:#fed7aa; background:#fff7ed; }
+.code { font-family:Consolas, monospace; background:#f1f5f9; padding:1px 4px; border-radius:4px; }
+ul { margin:7px 0 10px 18px; padding:0; }
+li { margin-bottom:5px; }
+.small { color:#64748b; font-size:10px; }
+</style>
+</head>
+<body>
+<section class="page">
+<div class="cover">
+<h1>Laporan Remediasi BaseFW</h1>
+<p class="lead">Catatan kegiatan penutupan bug dan kelemahan prioritas dari hasil audit teknis BaseFW.</p>
+<p><span class="badge info">25 Mei 2026</span> <span class="badge ok">P0 Security Hardening Applied</span></p>
+<p class="small">Scope: C:\laragon\www\basefw</p>
+</div>
+
+<h2>Kegiatan dan Hasil</h2>
+<table>
+<tr><th style="width:7%">No</th><th style="width:25%">Kegiatan</th><th style="width:43%">Perubahan</th><th style="width:25%">Status</th></tr>
+<tr><td>1</td><td>Hardening module dispatch</td><td><span class="code">service.php</span> menolak nama module/option/action tidak valid, memuat file via <span class="code">realpath</span>, dan hanya menerima modul terdaftar.</td><td><span class="badge ok">Selesai</span></td></tr>
+<tr><td>2</td><td>PUBLIC action whitelist</td><td>Bypass <span class="code">PUBLIC_*</span> dibatasi ke aksi publik yang aman. Aksi umum seperti add/update/delete ditolak.</td><td><span class="badge ok">Selesai</span></td></tr>
+<tr><td>3</td><td>Prepared statement core session/RBAC</td><td><span class="code">class.os.php</span> diperbaiki untuk session, user data, permission check, module/action lookup, user params, dan unit kerja.</td><td><span class="badge ok">Selesai</span></td></tr>
+<tr><td>4</td><td>Prepared statement User Otoritas</td><td><span class="code">UserOtoritas.php</span> memakai prepared query untuk check permission, list/search group-user, dan save permission memakai transaksi.</td><td><span class="badge ok">Selesai</span></td></tr>
+<tr><td>5</td><td>Session token & cookie</td><td>Token login diganti ke <span class="code">bin2hex(random_bytes(32))</span>; cookie memakai HttpOnly, SameSite=Lax, Secure otomatis saat HTTPS.</td><td><span class="badge ok">Selesai</span></td></tr>
+<tr><td>6</td><td>Hapus token session URL</td><td><span class="code">class.os.php</span> tidak lagi menerima <span class="code">session_id</span> dari query string.</td><td><span class="badge ok">Selesai</span></td></tr>
+<tr><td>7</td><td>Proteksi file sensitif</td><td><span class="code">.htaccess</span> memblokir directory listing, SQL dump, env/backup, migration/report/log/temp, dan legacy upload endpoint.</td><td><span class="badge ok">Selesai</span></td></tr>
+<tr><td>8</td><td>Upload hardening</td><td>Folder <span class="code">upload</span> punya .htaccess anti script execution; <span class="code">SettingsHelper</span> menambah MIME validation dengan finfo.</td><td><span class="badge ok">Selesai</span></td></tr>
+</table>
+
+<h2>Verifikasi</h2>
+<ul>
+<li>PHP lint bersih untuk <span class="code">service.php</span>, <span class="code">class.os.php</span>, <span class="code">loginout.php</span>, <span class="code">SettingsHelper.php</span>, dan <span class="code">UserOtoritas.php</span>.</li>
+<li>Smoke test <span class="code">_init=dashboard</span> tetap mengembalikan JSON session expired saat belum login.</li>
+<li>Smoke test <span class="code">settingsAplikasi PUBLIC delete</span> ditolak dengan pesan “Aksi publik tidak diizinkan”.</li>
+<li>Smoke test <span class="code">Post PUBLIC list</span> tetap berjalan.</li>
+<li>Akses web ke <span class="code">basefw.sql</span> dan <span class="code">upload/upload.php</span> mengembalikan HTTP 403.</li>
+</ul>
+
+<h2>Catatan Lanjutan</h2>
+<div class="callout warn">Masih ada pekerjaan P1/P2 yang sebaiknya dilakukan setelah ini: CSRF token form admin, dependency pruning/update library lama seperti TCPDF, migration runner, security headers, dan regression test modul hasil CRUD generator.</div>
+</section>
+</body>
+</html>

@@ -1,0 +1,77 @@
+/* LoginLock — style module (tabel & kontrol mengikuti skin global app/datatable.css) */
+.login-lock-view {
+    color: #566a7f;
+}
+
+.login-lock-summary {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(120px, 1fr));
+    gap: 12px;
+    padding: 1rem;
+}
+
+.summary-box {
+    border: 1px solid #e7e7ff;
+    border-radius: .5rem;
+    padding: 14px 16px;
+    background: #fff;
+    box-shadow: 0 .125rem .375rem rgba(67, 89, 113, .08);
+}
+
+.summary-box strong {
+    display: block;
+    color: #384551;
+    font-size: 26px;
+    line-height: 1;
+}
+
+.summary-box span {
+    display: block;
+    margin-top: 6px;
+    color: #8592a3;
+    font-size: 12px;
+    text-transform: uppercase;
+}
+
+.summary-danger strong {
+    color: #ff3e1d;
+}
+
+.summary-warning strong {
+    color: #ffab00;
+}
+
+.login-lock-view .overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+}
+
+.login-lock-view .card {
+    position: relative;
+}
+
+.attempt-count {
+    margin-top: 6px;
+    font-weight: 700;
+    color: #64748b;
+}
+
+.ua-text {
+    color: #8592a3;
+    font-size: 12px;
+    line-height: 1.35;
+    max-height: 34px;
+    overflow: hidden;
+}
+
+.wait-text {
+    color: #ff3e1d;
+    font-weight: 700;
+}
+
+@media (max-width: 768px) {
+    .login-lock-summary {
+        grid-template-columns: repeat(2, minmax(120px, 1fr));
+    }
+}

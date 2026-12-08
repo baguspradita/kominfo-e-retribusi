@@ -1,0 +1,84 @@
+<div class="{{module_id_class}} dashboard-default">
+    <!-- Ringkasan Retribusi -->
+    <div class="card mb-4" id="retribusi-summary-card">
+        <div class="card-header bg-label-primary text-white d-flex justify-content-between align-items-center">
+            <h5 class="mb-0"><i class="bx bx-dollar-circle me-2"></i>Ringkasan Retribusi <span id="retribusi-tahun-badge" class="badge bg-white text-primary ms-1">–</span></h5>
+            <select id="retribusi-tahun" class="form-select form-select-sm" style="width: 120px;" title="Filter tahun tagihan"></select>
+        </div>
+        <div class="card-body">
+            <div class="row g-3 mb-4">
+                <div class="col-md-4">
+                    <div class="card h-100 border-primary">
+                        <div class="card-body text-center">
+                            <h6 class="text-primary mb-2"><i class="bx bx-store-alt me-1"></i>Pasar</h6>
+                            <div class="d-flex justify-content-center gap-3 mb-2">
+                                <div>
+                                    <div class="text-muted small">Tagihan</div>
+                                    <strong class="fs-5 retribusi-pasar-tagihan">0</strong>
+                                </div>
+                                <div>
+                                    <div class="text-muted small">Terbayar</div>
+                                    <strong class="fs-5 retribusi-pasar-terbayar">0</strong>
+                                </div>
+                            </div>
+                            <div class="progress" style="height: 6px;">
+                                <div class="progress-bar bg-success retribusi-pasar-progress" role="progressbar" style="width: 0%"></div>
+                            </div>
+                            <div class="text-muted small mt-1 retribusi-pasar-persen">0%</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card h-100 border-warning">
+                        <div class="card-body text-center">
+                            <h6 class="text-warning mb-2"><i class="bx bx-home-alt me-1"></i>Rusunawa</h6>
+                            <div class="d-flex justify-content-center gap-3 mb-2">
+                                <div>
+                                    <div class="text-muted small">Tagihan</div>
+                                    <strong class="fs-5 retribusi-rusunawa-tagihan">0</strong>
+                                </div>
+                                <div>
+                                    <div class="text-muted small">Terbayar</div>
+                                    <strong class="fs-5 retribusi-rusunawa-terbayar">0</strong>
+                                </div>
+                            </div>
+                            <div class="progress" style="height: 6px;">
+                                <div class="progress-bar bg-warning retribusi-rusunawa-progress" role="progressbar" style="width: 0%"></div>
+                            </div>
+                            <div class="text-muted small mt-1 retribusi-rusunawa-persen">0%</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card h-100 border-success">
+                        <div class="card-body text-center">
+                            <h6 class="text-success mb-2"><i class="bx bx-trash me-1"></i>Sampah</h6>
+                            <div class="d-flex justify-content-center gap-3 mb-2">
+                                <div>
+                                    <div class="text-muted small">Tagihan</div>
+                                    <strong class="fs-5 retribusi-sampah-tagihan">0</strong>
+                                </div>
+                                <div>
+                                    <div class="text-muted small">Terbayar</div>
+                                    <strong class="fs-5 retribusi-sampah-terbayar">0</strong>
+                                </div>
+                            </div>
+                            <div class="progress" style="height: 6px;">
+                                <div class="progress-bar bg-success retribusi-sampah-progress" role="progressbar" style="width: 0%"></div>
+                            </div>
+                            <div class="text-muted small mt-1 retribusi-sampah-persen">0%</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-12">
+                    <h6 class="mb-3"><i class="bx bx-line-chart me-1"></i>Tren Pembayaran Bulanan — <span id="retribusi-trend-tahun" class="text-muted">–</span></h6>
+                    <div class="chart-container" style="height: 300px;">
+                        <div id="retribusiTrendChart"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

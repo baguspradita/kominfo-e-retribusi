@@ -1,0 +1,18 @@
+<!-- Konten ini akan di injeksi ke #myAppModal .modal-content  -->
+<div class="modal-header">
+    <h5 class="modal-title" id="myModalLabel">Modul SampleWindow <small class="text-muted">{{title_add}}</small></h5>
+    <button type="button" class="btn-close" data-bs-dismiss="modal" data-dismiss="modal" aria-label="Close"></button>
+</div>
+<div class="modal-body">
+    The content of Modul SampleWindow Bro...<br />
+    Ini data yang dikirim dari modul pemanggil: <b>{{data_src}}</b><br />
+    Data ditampilkan saat render: <b>{{data_init}}</b><br />
+    <div class="target">
+
+    </div>
+
+    <button class="btn btn-primary clickme">Click Me</button>
+</div>
+<div class="modal-footer">
+    <button type="button" class="btn btn-label-secondary" data-bs-dismiss="modal" data-dismiss="modal">Close</button>
+</div>

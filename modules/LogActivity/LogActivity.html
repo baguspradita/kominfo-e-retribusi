@@ -1,0 +1,41 @@
+<div class="{{module_id_class}} log-activity-view">
+    <div class="card mb-3">
+        <div class="card-header d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3">
+            <div>
+                <h5 class="mb-0"><i class="bx bx-history me-2"></i>Log Aktivitas</h5>
+                <small class="text-muted">Riwayat sesi dan aktivitas pengguna pada sistem.</small>
+            </div>
+            <div class="d-flex flex-column flex-sm-row align-items-stretch align-items-sm-center gap-2 dt-toolbar">
+                <button type="button" class="btn btn-sm btn-label-secondary refresh-log-activity">
+                    <i class="bx bx-refresh"></i> Refresh
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-12 col-lg-5">
+            <div class="card h-100">
+                <div class="card-header">
+                    <h5 class="mb-0">Daftar Sesi User</h5>
+                    <small class="text-muted">Klik salah satu sesi untuk melihat aktivitas.</small>
+                </div>
+                <div class="card-body pt-0">
+                    <div class="session-list log-list-box"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12 col-lg-7">
+            <div class="card h-100">
+                <div class="card-header">
+                    <h5 class="mb-0">Aktivitas User</h5>
+                    <small class="text-muted selected-session-text">Pilih sesi untuk melihat detail aktivitas.</small>
+                </div>
+                <div class="card-body pt-0">
+                    <div class="activity-list log-list-box"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

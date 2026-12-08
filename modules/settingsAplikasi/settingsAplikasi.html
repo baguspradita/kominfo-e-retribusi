@@ -1,0 +1,213 @@
+<div class="{{module_id_class}} settings-module">
+    <div class="settings-shell">
+        <div class="settings-header">
+            <div>
+                <h5>Settings Aplikasi</h5>
+                <small>Pengaturan ramah admin untuk konfigurasi utama sistem.</small>
+            </div>
+            <div class="settings-actions">
+                <button type="button" class="btn btn-label-secondary btn-refresh-settings">
+                    <i class="bx bx-refresh"></i> Refresh
+                </button>
+                <button type="submit" form="settings-app-form" class="btn btn-primary">
+                    <i class="bx bx-save"></i> Simpan
+                </button>
+            </div>
+        </div>
+
+        <form id="settings-app-form">
+            <ul class="nav nav-tabs settings-tabs" role="tablist">
+                <li class="nav-item">
+                    <button class="nav-link active" data-bs-toggle="tab" data-bs-target="#tab-settings-umum" type="button" role="tab">
+                        <i class="bx bx-cog"></i> Umum
+                    </button>
+                </li>
+                <li class="nav-item">
+                    <button class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-settings-akses" type="button" role="tab">
+                        <i class="bx bx-window-alt"></i> Tampilan & Akses
+                    </button>
+                </li>
+                <li class="nav-item">
+                    <button class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-settings-security" type="button" role="tab">
+                        <i class="bx bx-lock-alt"></i> Login & Keamanan
+                    </button>
+                </li>
+                <li class="nav-item">
+                    <button class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-settings-unit" type="button" role="tab">
+                        <i class="bx bx-buildings"></i> User & Unit
+                    </button>
+                </li>
+                <li class="nav-item">
+                    <button class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-settings-upload" type="button" role="tab">
+                        <i class="bx bx-upload"></i> Upload
+                    </button>
+                </li>
+                <li class="nav-item">
+                    <button class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-settings-konten" type="button" role="tab">
+                        <i class="bx bx-news"></i> Konten Publik
+                    </button>
+                </li>
+            </ul>
+
+            <div class="tab-content settings-tab-content">
+                <div class="tab-pane fade show active" id="tab-settings-umum" role="tabpanel">
+                    <div class="settings-section">
+                        <div class="setting-field">
+                            <label class="form-label">Nama Aplikasi</label>
+                            <input type="text" class="form-control" name="app_name">
+                            <small>Nama pendek aplikasi yang tampil di template.</small>
+                        </div>
+                        <div class="setting-field">
+                            <label class="form-label">Versi Aplikasi</label>
+                            <input type="text" class="form-control" name="app_version">
+                            <small>Versi rilis aplikasi.</small>
+                        </div>
+                        <div class="setting-field">
+                            <label class="form-label">Environment</label>
+                            <select class="form-select" name="app_env">
+                                <option value="local">Local</option>
+                                <option value="development">Development</option>
+                                <option value="staging">Staging</option>
+                                <option value="production">Production</option>
+                            </select>
+                            <small>Penanda lingkungan sistem.</small>
+                        </div>
+                        <div class="setting-field setting-field-wide">
+                            <label class="form-label">Judul Aplikasi</label>
+                            <textarea class="form-control" name="app_title" rows="3"></textarea>
+                            <small>Boleh memakai HTML sederhana sesuai kebutuhan header.</small>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tab-pane fade" id="tab-settings-akses" role="tabpanel">
+                    <div class="settings-section">
+                        <div class="setting-field">
+                            <label class="switch-setting">
+                                <input type="checkbox" name="public_front_enabled" value="1">
+                                <span>
+                                    <strong>Aktifkan Halaman Depan Publik</strong>
+                                    <small>Jika nonaktif, URL utama langsung menampilkan halaman login.</small>
+                                </span>
+                            </label>
+                        </div>
+                        <div class="setting-field">
+                            <label class="switch-setting">
+                                <input type="checkbox" name="developer_mode_enabled" value="1">
+                                <span>
+                                    <strong>Aktifkan Mode Developer</strong>
+                                    <small>Menampilkan menu Developer dan mengizinkan akses tools developer.</small>
+                                </span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tab-pane fade" id="tab-settings-security" role="tabpanel">
+                    <div class="settings-section">
+                        <div class="setting-field">
+                            <label class="form-label">Auto Logout Idle (menit)</label>
+                            <input type="number" min="1" class="form-control" name="session_idle_timeout_minutes">
+                            <small>Durasi tidak aktif sebelum session otomatis habis.</small>
+                        </div>
+                        <div class="setting-field">
+                            <label class="form-label">Maksimal Gagal Login</label>
+                            <input type="number" min="1" class="form-control" name="login_max_failed_attempts">
+                            <small>Jumlah gagal login sebelum dikunci sementara.</small>
+                        </div>
+                        <div class="setting-field">
+                            <label class="form-label">Durasi Lock Login (menit)</label>
+                            <input type="number" min="1" class="form-control" name="login_lock_minutes">
+                            <small>Waktu tunggu setelah gagal login melebihi batas.</small>
+                        </div>
+                        <div class="setting-field">
+                            <label class="form-label">Provider Captcha</label>
+                            <select class="form-select" name="captcha_provider">
+                                <option value="math">Lokal - Angka</option>
+                                <option value="text">Lokal - Text</option>
+                                <option value="recaptcha">Google reCAPTCHA</option>
+                            </select>
+                            <small>Provider captcha pada halaman login.</small>
+                        </div>
+                        <div class="setting-field">
+                            <label class="switch-setting">
+                                <input type="checkbox" name="captcha_enabled" value="1">
+                                <span>
+                                    <strong>Aktifkan Captcha Login</strong>
+                                    <small>Captcha akan tampil di halaman login.</small>
+                                </span>
+                            </label>
+                        </div>
+                        <div class="setting-field">
+                            <label class="form-label">Site Key reCAPTCHA</label>
+                            <input type="text" class="form-control" name="captcha_site_key">
+                            <small>Dipakai jika provider captcha adalah reCAPTCHA.</small>
+                        </div>
+                        <div class="setting-field">
+                            <label class="form-label">Secret Key reCAPTCHA</label>
+                            <input type="password" class="form-control" name="captcha_secret_key" autocomplete="new-password">
+                            <small>Kosongkan jika tidak ingin mengubah nilai lama.</small>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tab-pane fade" id="tab-settings-unit" role="tabpanel">
+                    <div class="settings-section">
+                        <div class="setting-field">
+                            <label class="switch-setting">
+                                <input type="checkbox" name="user_unit_enabled" value="1">
+                                <span>
+                                    <strong>Aktifkan User Unit</strong>
+                                    <small>Query data dapat dibatasi berdasarkan unit user yang sedang login.</small>
+                                </span>
+                            </label>
+                        </div>
+                        <div class="setting-field">
+                            <label class="form-label">Kolom Scope Unit Default</label>
+                            <input type="text" class="form-control" name="user_unit_field">
+                            <small>Nama kolom unit yang dipakai generator dan helper query.</small>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tab-pane fade" id="tab-settings-upload" role="tabpanel">
+                    <div class="settings-section">
+                        <div class="setting-field">
+                            <label class="form-label">Tipe File Dokumen</label>
+                            <input type="text" class="form-control" name="allowed_file_types">
+                            <small>Gunakan koma, contoh: pdf,doc,docx,xls,xlsx.</small>
+                        </div>
+                        <div class="setting-field">
+                            <label class="form-label">Tipe File Foto</label>
+                            <input type="text" class="form-control" name="allowed_photo_types">
+                            <small>Gunakan koma, contoh: jpg,jpeg,png.</small>
+                        </div>
+                        <div class="setting-field">
+                            <label class="form-label">Ukuran Upload Maksimal (KB)</label>
+                            <input type="number" min="1" class="form-control" name="max_file_size">
+                            <small>Batas ukuran upload dalam kilobyte.</small>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tab-pane fade" id="tab-settings-konten" role="tabpanel">
+                    <div class="settings-section">
+                        <div class="setting-field">
+                            <label class="switch-setting">
+                                <input type="checkbox" name="post_comments_enabled" value="1">
+                                <span>
+                                    <strong>Aktifkan Komentar Post</strong>
+                                    <small>Pengunjung dapat mengirim komentar pada post publik.</small>
+                                </span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </form>
+
+        <div class="overlay">
+            <i class="bx bx-loader bx-spin"></i>
+        </div>
+    </div>
+</div>

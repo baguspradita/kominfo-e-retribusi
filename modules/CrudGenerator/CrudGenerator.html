@@ -1,0 +1,77 @@
+<div class="{{module_id_class}} crud-generator">
+    <div class="card">
+        <div class="card-header d-flex align-items-center justify-content-between">
+            <div>
+                <h5 class="mb-0">Generate Module</h5>
+                <small class="text-muted">Buat module CRUD admin dari struktur tabel database.</small>
+            </div>
+        </div>
+        <div class="card-body">
+            <form id="form_generate" enctype="multipart/form-data">
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label class="form-label" for="desa">Pilih Modul</label>
+                        <select class="form-select cbModul" required="required" id="desa" name="id_kel">
+                            <option value="">- Pilih Modul -</option>
+                        </select>
+                        <input type="hidden" class="desa_text" name="desa">
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label" for="dusun">Pilih Database</label>
+                        <select class="form-select cbDatabase" required="required" id="dusun" name="id_dus">
+                            <option value="">- Pilih Tabel -</option>
+                        </select>
+                    </div>
+                    <div class="col-12">
+                        <div class="row g-3">
+                            <div class="col-lg-4">
+                                <div class="border rounded p-3 h-100">
+                                    <div class="form-check form-switch mb-2">
+                                        <input type="checkbox" class="form-check-input ckPublicRead" id="ckPublicRead" value="1">
+                                        <label class="form-check-label fw-medium" for="ckPublicRead">Endpoint Public</label>
+                                    </div>
+                                    <div class="form-text">
+                                        Buat endpoint public read-only <code>PUBLIC_list</code> dan <code>PUBLIC_detail</code>.
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-lg-4">
+                                <div class="border rounded p-3 h-100">
+                                    <div class="form-check form-switch mb-2">
+                                        <input type="checkbox" class="form-check-input ckExportData" id="ckExportData" value="1">
+                                        <label class="form-check-label fw-medium" for="ckExportData">Export Data</label>
+                                    </div>
+                                    <div class="form-text">
+                                        Aktifkan export Excel, PDF, Copy, dan Print pada DataTables.
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-lg-4">
+                                <div class="border rounded p-3 h-100">
+                                    <div class="form-check form-switch mb-2">
+                                        <input type="checkbox" class="form-check-input ckUnitScope" id="ckUnitScope" value="1">
+                                        <label class="form-check-label fw-medium" for="ckUnitScope">Unit Scope</label>
+                                    </div>
+                                    <div class="form-text">
+                                        Batasi data module berdasarkan unit user aktif.
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 d-flex justify-content-end">
+                        <button type="submit" class="btn btn-sm btn-primary btGenerate">
+                            <i class="bx bx-cog me-1"></i>
+                            <span>Generate</span>
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+        <div class="overlay">
+            <div class="spinner-border text-primary" role="status">
+                <span class="visually-hidden">Loading...</span>
+            </div>
+        </div>
+    </div>
+</div>

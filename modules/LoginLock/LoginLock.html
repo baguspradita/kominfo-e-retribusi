@@ -1,0 +1,48 @@
+<div class="{{module_id_class}} login-lock-view">
+    <div class="card">
+        <div class="card-header d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3">
+            <div>
+                <h5 class="mb-0"><i class="bx bx-lock-alt me-2"></i>Login Lock</h5>
+                <small class="text-muted">Membuka blokir login sementara akibat salah password berulang.</small>
+            </div>
+            <div class="d-flex flex-column flex-sm-row align-items-stretch align-items-sm-center gap-2 dt-toolbar">
+                <button type="button" class="btn btn-sm btn-label-secondary refresh-lock">
+                    <i class="bx bx-refresh"></i>
+                </button>
+                <button type="button" class="btn btn-sm btn-label-danger clear-expired-lock">
+                    <i class="bx bx-trash me-1"></i> Clear Expired
+                </button>
+                <div class="input-group input-group-sm">
+                    <span class="input-group-text"><i class="bx bx-search"></i></span>
+                    <input type="text" name="table_search" class="form-control search-lock" placeholder="Filter login lock">
+                </div>
+            </div>
+        </div>
+        <div class="card-body p-0">
+            <div class="login-lock-summary">
+                <div class="summary-box summary-danger">
+                    <strong class="locked-count">0</strong>
+                    <span>Terkunci</span>
+                </div>
+                <div class="summary-box summary-warning">
+                    <strong class="warning-count">0</strong>
+                    <span>Belum terkunci</span>
+                </div>
+                <div class="summary-box">
+                    <strong class="max-failed">3</strong>
+                    <span>Maks gagal</span>
+                </div>
+                <div class="summary-box">
+                    <strong class="lock-minutes">15</strong>
+                    <span>Menit tunggu</span>
+                </div>
+            </div>
+            <div class="table-responsive">
+                <table class="table table-login-lock table-striped table-hover"></table>
+            </div>
+        </div>
+        <div class="overlay">
+            <div class="spinner-border text-primary" role="status"><span class="visually-hidden">Loading...</span></div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,136 @@
+<style type="text/css">
+
+    @media print {
+        @page {
+            size: portrait;
+            margin: 10px;
+        }
+
+        html, body, table {
+            width: 210mm;
+            height: 297mm;
+        }
+
+        /* ... the rest of the rules ... */
+    }
+
+    .print-crud {
+        color: #566a7f;
+        font-family: "Public Sans", "Helvetica Neue", Arial, sans-serif;
+    }
+
+    .print-crud__header {
+        margin-bottom: 12px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid #d9dee3;
+    }
+
+    .print-crud__title {
+        margin: 0;
+        color: #384551;
+        font-size: 18px;
+        font-weight: 600;
+    }
+
+    table {
+        border-collapse: collapse;
+        width: 100%;
+    }
+
+    /*thead th {
+        background: SteelBlue;
+        color: white;
+        text-align: center;
+    }*/
+
+    thead td {
+        /*background-color: #FFEB3B;*/
+        text-align: center;
+
+    }
+
+    th,
+    td {
+        border: 1px solid #CCC;
+        padding: 5px;
+        /*font-family: monospace;*/
+        font-size: 12px;
+    }
+
+    /*todo tes*/
+    .no {
+        width: 50px;
+    }
+
+    .tahun {
+        width: 150px;
+    }
+
+    /*tbody tr:nth-child(even) {
+        background: WhiteSmoke;
+    }*/
+
+    .pilar {
+        padding-left: 5px;
+        font-weight: bold;
+    }
+
+    .tujuan {
+        padding-left: 10px;
+        font-weight: bold;
+    }
+
+    .target {
+        padding-left: 15px;
+        font-weight: bold;
+    }
+
+    .indikator {
+        padding-left: 20px;
+        /*font-weight: bold;*/
+    }
+
+    .item {
+        padding-left: 30px;
+    }
+
+    .hidden {
+        display: none !important;
+    }
+
+    tfoot tr th:last-child {
+        /*font-family: monospace;*/
+    }
+
+    td .batas-bawah-row-skpd {
+        border-bottom: 3px solid #99ADB5;
+
+    }
+
+
+</style>
+
+
+<div class="print-crud">
+    <div class="print-crud__header">
+        <h4 class="print-crud__title" id="myModalLabel">{{judul}}</h4>
+    </div>
+    <div class="print-crud__body">
+        <table>
+            <thead>
+            <tr>
+                <th>nama_setting</th><th>nilai_setting</th><th>keterangan</th><th>Tanggal_Input</th><th>Tanggal_Updata</th>
+            </tr>
+            </thead>
+            <tbody>
+            {{#value}}
+            <tr>
+                <td>{{nama_setting}}</td><td>{{nilai_setting}}</td><td>{{keterangan}}</td><td>{{Tanggal_Input}}</td><td>{{Tanggal_Updata}}</td>
+            </tr>
+            {{/value}}
+            </tbody>
+            <tfoot>
+            </tfoot>
+        </table>
+    </div>
+</div>

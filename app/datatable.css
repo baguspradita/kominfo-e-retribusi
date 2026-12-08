@@ -1,0 +1,334 @@
+/**
+ * BaseFW DataTables Skin
+ * Penampilan seragam untuk semua DataTables di semua module
+ * (mengikuti pola tampilan module CodeModule: card + header toolbar + tabel striped/hover)
+ * Di-inject otomatis oleh app/datatable-helper.js
+ */
+
+/* ===== Wrapper & layout kontrol ===== */
+.dataTables_wrapper {
+    color: #566a7f;
+    font-size: 0.8125rem;
+    position: relative;
+    clear: both;
+}
+
+.dataTables_wrapper .row {
+    margin-left: 0;
+    margin-right: 0;
+}
+
+.dataTables_wrapper .dt-top {
+    padding: 1rem 1rem 0;
+    margin-bottom: 0.75rem;
+    align-items: center;
+}
+
+.dataTables_wrapper .dt-bottom {
+    padding: 0 1rem 1rem;
+    margin-top: 0.75rem;
+    align-items: center;
+}
+
+/* ===== Tabel ===== */
+table.dataTable {
+    width: 100% !important;
+    margin: 0 !important;
+    border-collapse: collapse !important;
+    border-spacing: 0;
+}
+
+table.dataTable thead th {
+    background: #f5f5f9;
+    color: #566a7f;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    border-bottom: 1px solid #eceef1 !important;
+    padding: 0.625rem 0.75rem;
+    vertical-align: middle;
+}
+
+table.dataTable tbody td {
+    padding: 0.5rem 0.75rem;
+    border-top: 1px solid #eceef1;
+    vertical-align: middle;
+    color: #566a7f;
+}
+
+table.dataTable tbody tr {
+    background-color: #fff;
+}
+
+table.dataTable.table-striped tbody tr:nth-of-type(odd) {
+    background-color: #fafafa;
+}
+
+table.dataTable.table-hover tbody tr:hover {
+    background-color: #f8f8ff;
+}
+
+table.dataTable tbody tr.selected2 {
+    background-color: rgba(105, 108, 255, 0.12) !important;
+}
+
+table.dataTable tbody tr.selected2 td {
+    color: #384551;
+}
+
+table.dataTable tbody td.dataTables_empty {
+    text-align: center;
+    padding: 1.5rem 0.75rem;
+    color: #8592a3;
+    font-style: italic;
+    border-top: 1px solid #eceef1;
+}
+
+/* ===== Indikator sorting (tanpa gambar, pakai unicode) ===== */
+table.dataTable thead .sorting,
+table.dataTable thead .sorting_asc,
+table.dataTable thead .sorting_desc,
+table.dataTable thead .sorting_asc_disabled,
+table.dataTable thead .sorting_desc_disabled {
+    cursor: pointer;
+    position: relative;
+    padding-right: 1.75rem;
+    background-image: none !important;
+}
+
+table.dataTable thead .sorting:after,
+table.dataTable thead .sorting_asc:after,
+table.dataTable thead .sorting_desc:after,
+table.dataTable thead .sorting_asc_disabled:after,
+table.dataTable thead .sorting_desc_disabled:after {
+    position: absolute;
+    right: 0.6rem;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 0.85rem;
+    line-height: 1;
+}
+
+table.dataTable thead .sorting:after {
+    content: '\2195'; /* up-down arrow */
+    color: #a1acb8;
+}
+
+table.dataTable thead .sorting_asc:after {
+    content: '\2191'; /* up arrow */
+    color: #696cff;
+}
+
+table.dataTable thead .sorting_desc:after {
+    content: '\2193'; /* down arrow */
+    color: #696cff;
+}
+
+table.dataTable thead .sorting_asc_disabled:after,
+table.dataTable thead .sorting_desc_disabled:after {
+    color: #d9dee3;
+}
+
+/* ===== Checkbox dalam tabel ===== */
+.dt-checkbox {
+    width: 1rem;
+    height: 1rem;
+    margin: 0;
+    vertical-align: middle;
+    accent-color: #696cff;
+    cursor: default;
+}
+
+/* ===== Kontrol length & filter ===== */
+.dataTables_wrapper .dataTables_length label,
+.dataTables_wrapper .dataTables_filter label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0;
+    font-weight: 500;
+    color: #566a7f;
+    white-space: nowrap;
+}
+
+.dataTables_wrapper .dataTables_length select {
+    width: auto;
+    min-width: 82px;
+    display: inline-block;
+}
+
+.dataTables_wrapper .dataTables_filter {
+    text-align: right;
+}
+
+.dataTables_wrapper .dataTables_filter input {
+    display: inline-block;
+    width: auto;
+    min-width: 180px;
+}
+
+/* ===== Info ===== */
+.dataTables_wrapper .dataTables_info {
+    color: #8592a3;
+    padding-top: 0.4rem;
+    white-space: normal;
+}
+
+/* ===== Pagination ===== */
+.dataTables_wrapper .dataTables_paginate {
+    padding-top: 0.25rem;
+}
+
+.dataTables_wrapper .dataTables_paginate ul.pagination {
+    gap: 0.25rem;
+    margin: 0;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+}
+
+.dataTables_wrapper .dataTables_paginate .paginate_button {
+    min-width: 32px;
+    height: 32px;
+    padding: 0 0.5rem;
+    margin: 0 0.125rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 0.375rem;
+    border: 1px solid transparent;
+    background: transparent;
+    color: #566a7f;
+    font-weight: 500;
+    font-size: 0.8125rem;
+    line-height: 1;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color .15s ease, color .15s ease;
+}
+
+.dataTables_wrapper .dataTables_paginate .paginate_button.current,
+.dataTables_wrapper .dataTables_paginate .paginate_button.active,
+.dataTables_wrapper .dataTables_paginate .page-item.active .page-link {
+    background: rgba(105, 108, 255, 0.16);
+    color: #696cff;
+    border-color: transparent;
+}
+
+.dataTables_wrapper .dataTables_paginate .paginate_button.disabled,
+.dataTables_wrapper .dataTables_paginate .paginate_button.disabled:hover,
+.dataTables_wrapper .dataTables_paginate .page-item.disabled .page-link {
+    color: #c9c9d4;
+    pointer-events: none;
+    background: transparent;
+}
+
+.dataTables_wrapper .dataTables_paginate .paginate_button:hover,
+.dataTables_wrapper .dataTables_paginate .page-item:not(.disabled):not(.active) .page-link:hover {
+    background: #f5f5f9;
+    color: #566a7f;
+}
+
+.dataTables_wrapper .dataTables_paginate .page-item .page-link {
+    min-width: 32px;
+    height: 32px;
+    padding: 0 0.5rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 0.375rem;
+    border: 1px solid transparent;
+    background: transparent;
+    color: #566a7f;
+    font-weight: 500;
+    font-size: 0.8125rem;
+    line-height: 1;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color .15s ease, color .15s ease;
+}
+
+/* ===== Processing indicator ===== */
+.dataTables_wrapper .dataTables_processing {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: auto;
+    margin: 0;
+    padding: 0.5rem 1rem;
+    background: rgba(255, 255, 255, 0.9);
+    border: 1px solid #e7e7ff;
+    border-radius: 0.375rem;
+    box-shadow: 0 0.125rem 0.375rem rgba(67, 89, 113, 0.08);
+    color: #696cff;
+    font-weight: 600;
+    z-index: 10;
+}
+
+/* ===== Tombol aksi dalam tabel ===== */
+table.dataTable .btn.btn-sm {
+    min-width: 30px;
+    min-height: 30px;
+    padding: 0.25rem 0.4rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8125rem;
+    line-height: 1;
+}
+
+table.dataTable .btn.btn-sm i {
+    font-size: 1rem;
+}
+
+/* ===== Toolbar card-header standar (pola CodeModule) ===== */
+.dt-toolbar {
+    width: auto;
+}
+
+.dt-toolbar .input-group {
+    width: min(100%, 280px);
+}
+
+.dt-toolbar .btn + .input-group {
+    margin-left: 0;
+}
+
+@media (max-width: 575.98px) {
+    .dt-toolbar,
+    .dt-toolbar .input-group {
+        width: 100%;
+    }
+}
+
+/* ===== Integrasi dengan card ===== */
+.card > .card-body > .table-responsive > .dataTables_wrapper,
+.card > .card-body > .dataTables_wrapper {
+    padding-bottom: 0.25rem;
+}
+
+/* ===== Responsive detail (DataTables Responsive) ===== */
+/* Dinonaktifkan global via DataTableHelper (responsive:false),
+   tabel lebar scroll horizontal memakai .table-responsive. */
+
+/* ===== Mobile ===== */
+@media (max-width: 767.98px) {
+    .dataTables_wrapper .dt-top,
+    .dataTables_wrapper .dt-bottom {
+        padding-left: 0.75rem;
+        padding-right: 0.75rem;
+    }
+
+    .dataTables_wrapper .dataTables_filter {
+        text-align: left;
+        margin-top: 0.5rem;
+    }
+
+    .dataTables_wrapper .dataTables_filter input {
+        width: 100%;
+    }
+
+    .dataTables_wrapper .dataTables_paginate ul.pagination {
+        justify-content: flex-start;
+    }
+}

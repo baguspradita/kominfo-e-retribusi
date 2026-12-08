@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html
+  lang="id"
+  class="light-style layout-menu-fixed"
+  dir="ltr"
+  data-theme="theme-default"
+  data-assets-path="{{templatepath}}assets/"
+  data-template="vertical-menu-template-free"
+>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0" />
+    <title>{{app_name}} Admin</title>
+    <meta name="description" content="" />
+    <meta name="csrf-token" content="{{csrf_token}}" />
+
+    <link rel="icon" type="image/x-icon" href="{{templatepath}}assets/img/favicon/favicon.ico" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="{{templatepath}}assets/vendor/fonts/boxicons.css" />
+    <link rel="stylesheet" href="{{templatepath}}assets/vendor/css/core.css" />
+    <link rel="stylesheet" href="{{templatepath}}assets/vendor/css/theme-default.css" />
+    <link rel="stylesheet" href="{{templatepath}}assets/css/demo.css" />
+    <link rel="stylesheet" href="{{templatepath}}assets/vendor/libs/perfect-scrollbar/perfect-scrollbar.css" />
+    <link rel="stylesheet" href="assets/legacy/css/jquery.ui/jquery-ui.css" />
+    <link rel="stylesheet" href="plugins/select2/select2.min.css" />
+    <link rel="stylesheet" href="assets/legacy/css/fileinput.min.css" />
+    <link rel="stylesheet" href="assets/legacy/css/jquery.dataTables.min.css" />
+    <link rel="stylesheet" href="https://cdn.datatables.net/buttons/1.6.2/css/buttons.dataTables.min.css" />
+    <link rel="stylesheet" href="https://cdn.datatables.net/responsive/2.2.3/css/responsive.dataTables.min.css" />
+    <link rel="stylesheet" href="{{templatepath}}basefw-sneat.css?v=20260518" />
+    <script src="{{templatepath}}assets/vendor/js/helpers.js"></script>
+    <script src="{{templatepath}}assets/js/config.js"></script>
+  </head>
+
+  <body>
+    <div class="layout-wrapper layout-content-navbar">
+      <div class="layout-container">
+        <aside id="layout-menu" class="layout-menu menu-vertical menu bg-menu-theme main-sidebar">
+          <div class="app-brand demo">
+            <a href="main.php" class="app-brand-link">
+              <span class="app-brand-logo">
+                <img src="assets/legacy/img/logo.png" alt="Logo" />
+              </span>
+              <span class="app-brand-text demo menu-text fw-bolder ms-2">{{app_name}}</span>
+            </a>
+            <a href="javascript:void(0);" class="layout-menu-toggle menu-link text-large ms-auto d-block d-xl-none" data-basefw-menu-toggle>
+              <i class="bx bx-chevron-left bx-sm align-middle"></i>
+            </a>
+          </div>
+
+          <div class="menu-inner-shadow"></div>
+
+          <ul class="menu-inner py-1 sidebar-menu">
+            <li class="menu-item active mod-title">
+              <a href="#" class="menu-link dashboard" data-module="Dashboard" data-module-id="dashboard">
+                <i class="menu-icon tf-icons bx bx-home-circle"></i>
+                <div>Dashboard</div>
+              </a>
+            </li>
+
+            {{#modules}}
+            <li class="menu-item {{#parent1}}treeview{{/parent1}}">
+              <a href="#" class="menu-link {{#parent1}}menu-toggle{{/parent1}}">
+                <i class="menu-icon tf-icons bx bx-folder"></i>
+                <div>{{text}}</div>
+              </a>
+              {{#parent1}}
+              <ul class="menu-sub treeview-menu">
+                {{#children}}
+                <li class="menu-item {{#parent2}}treeview{{/parent2}}">
+                  <a href="#" class="menu-link child {{#parent2}}menu-toggle{{/parent2}}" data-module="{{module}}" data-module-id="{{module_id}}">
+                    <i class="menu-icon tf-icons bx bx-radio-circle"></i>
+                    <div>{{text}}</div>
+                  </a>
+                  {{#parent2}}
+                  <ul class="menu-sub treeview-menu">
+                    {{#children}}
+                    <li class="menu-item">
+                      <a href="#" class="menu-link child" data-module="{{module}}" data-module-id="{{module_id}}">
+                        <i class="menu-icon tf-icons bx bx-radio-circle"></i>
+                        <div>{{text}}</div>
+                      </a>
+                    </li>
+                    {{/children}}
+                  </ul>
+                  {{/parent2}}
+                </li>
+                {{/children}}
+              </ul>
+              {{/parent1}}
+            </li>
+            {{/modules}}
+          </ul>
+        </aside>
+
+        <div class="layout-page">
+          <nav class="layout-navbar container-xxl navbar navbar-expand-xl navbar-detached align-items-center bg-navbar-theme main-header">
+            <div class="layout-menu-toggle navbar-nav align-items-xl-center me-3 me-xl-0 d-xl-none">
+              <a class="nav-item nav-link px-0 me-xl-4" href="#" data-basefw-menu-toggle>
+                <i class="bx bx-menu bx-sm"></i>
+              </a>
+            </div>
+
+            <div class="navbar-nav-right d-flex align-items-center w-100">
+              <div class="mod-title flex-grow-1">
+                <span class="description">{{{app_title}}}</span>
+              </div>
+              <ul class="navbar-nav flex-row align-items-center ms-auto">
+                <li class="nav-item navbar-dropdown dropdown-user dropdown">
+                  <a class="nav-link dropdown-toggle hide-arrow" href="#" data-bs-toggle="dropdown" aria-label="Menu pengguna">
+                    <div class="avatar avatar-online">
+                      <img src="{{templatepath}}assets/img/avatars/1.png" alt="Avatar" class="w-px-40 h-auto rounded-circle" />
+                    </div>
+                  </a>
+                  <ul class="dropdown-menu dropdown-menu-end">
+                    <li>
+                      <div class="dropdown-item user-info-summary">
+                        <div class="avatar avatar-online me-3">
+                          <img src="{{templatepath}}assets/img/avatars/1.png" alt="Avatar" class="w-px-40 h-auto rounded-circle" />
+                        </div>
+                        <div class="d-flex flex-column">
+                          <span class="fw-semibold d-block">{{userData.nama}}</span>
+                          <small class="text-muted">{{userData.username}}</small>
+                        </div>
+                      </div>
+                    </li>
+                    <li><div class="dropdown-divider"></div></li>
+                    <li>
+                      <a class="dropdown-item" href="#" id="user-info">
+                        <i class="bx bx-user me-2"></i>
+                        <span class="align-middle">Profil</span>
+                      </a>
+                    </li>
+                    <li><div class="dropdown-divider"></div></li>
+                    <li>
+                      <a class="dropdown-item" href="#" id="logout">
+                        <i class="bx bx-power-off me-2"></i>
+                        <span class="align-middle">Logout</span>
+                      </a>
+                    </li>
+                  </ul>
+                </li>
+              </ul>
+            </div>
+          </nav>
+
+          <div class="content-wrapper">
+            <div id="content" class="container-xxl flex-grow-1 container-p-y">
+              <div id="content-id" class="basefw-content-card"></div>
+            </div>
+
+            <footer class="content-footer footer bg-footer-theme">
+              <div class="container-xxl d-flex flex-wrap justify-content-between py-2 flex-md-row flex-column">
+                <div class="mb-2 mb-md-0">{{app_name}}</div>
+                <div>Base Framework</div>
+              </div>
+            </footer>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="global-mask">
+      <div class="loader-box">
+        <div class="spinner-border text-primary mb-3" role="status"></div>
+        <div class="msg">Loading..</div>
+      </div>
+    </div>
+
+    <aside class="control-sidebar"></aside>
+
+    <script id="user-data" type="application/json">{{{userDataEnc}}}</script>
+
+    <div class="modal fade" id="myAppModal" tabindex="-1" aria-hidden="true">
+      <div class="modal-dialog modal-lg modal-dialog-scrollable">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title">Detail</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body"></div>
+        </div>
+      </div>
+    </div>
+
+    <script src="{{templatepath}}assets/vendor/libs/jquery/jquery.js"></script>
+    <script src="{{templatepath}}assets/vendor/libs/popper/popper.js"></script>
+    <script src="{{templatepath}}assets/vendor/js/bootstrap.js"></script>
+    <script src="{{templatepath}}assets/vendor/libs/perfect-scrollbar/perfect-scrollbar.js"></script>
+    <script src="{{templatepath}}assets/vendor/js/menu.js"></script>
+    <script src="{{templatepath}}assets/js/main.js"></script>
+    <script src="{{templatepath}}basefw-sneat.js?v=20260518"></script>
+
+    <script src="assets/legacy/js/libs/jquery-ui-1.10.3.min.js"></script>
+    <script src="plugins/jquery-touch/jquery.ui.touch-punch.min.js"></script>
+    <script src="plugins/jquery-validate/jquery.validate.min.js"></script>
+    <script src="plugins/select2/select2.min.js"></script>
+    <script src="plugins/bootstrap-slider/bootstrap-slider.min.js"></script>
+    <script src="plugins/msie-fix/jquery.mb.browser.min.js"></script>
+    <script src="plugins/fastclick/fastclick.min.js"></script>
+    <script src="plugins/fullcalendar/jquery.fullcalendar.min.js"></script>
+    <script src="plugins/mustache/mustache.min.js"></script>
+    <script src="https://cdn.datatables.net/1.10.19/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/buttons/1.6.2/js/dataTables.buttons.min.js"></script>
+    <script src="https://cdn.datatables.net/buttons/1.6.2/js/buttons.html5.min.js"></script>
+    <script src="https://cdn.datatables.net/buttons/1.6.2/js/buttons.print.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.53/pdfmake.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.53/vfs_fonts.js"></script>
+    <script src="https://cdn.datatables.net/responsive/2.2.3/js/dataTables.responsive.min.js"></script>
+    <script src="https://cdn.datatables.net/fixedcolumns/3.2.2/js/dataTables.fixedColumns.min.js"></script>
+    <script src="assets/legacy/js/libs/fileinput.min.js"></script>
+    <script src="assets/legacy/js/locales/id.js"></script>
+    <script src="assets/legacy/js/libs/highcharts.js"></script>
+    <script src="app/main.js?v=20260526-bx"></script>
+  </body>
+</html>

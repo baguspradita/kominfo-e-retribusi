@@ -1,0 +1,17 @@
+RewriteEngine On
+
+Options -Indexes
+
+<FilesMatch "(^\.|\.sql$|\.bak$|\.backup$|\.old$|\.orig$|\.dist$|\.env$|composer\.(json|lock)$|package(-lock)?\.json$)">
+    Require all denied
+</FilesMatch>
+
+RewriteRule ^(\.git|migrations|reports|tools|logs|cache|tmp|temp)/ - [F,L,NC]
+RewriteRule ^upload/upload\.php$ - [F,L,NC]
+RewriteRule ^lib/.*\.php$ - [F,L,NC]
+RewriteRule ^lib/(tcpdf/examples|tcpdf/tools|mpdf57/examples|mpdf-7\.0\.0/examples|phpexcel/Examples)/ - [F,L,NC]
+RewriteRule ^modules/.+\.php$ - [F,L,NC]
+
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^ index.php [QSA,L]

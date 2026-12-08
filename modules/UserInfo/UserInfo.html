@@ -1,0 +1,120 @@
+<div class="{{module_id_class}} user-info">
+    <div class="card">
+        <div class="card-header d-flex flex-column flex-md-row align-items-md-center gap-3">
+            <div class="user-info-avatar">
+                <img src="template/sneat-1.0.0/assets/img/avatars/1.png" alt="User Avatar">
+            </div>
+            <div class="flex-grow-1">
+                <h5 class="mb-1 profile-name">-</h5>
+                <div class="text-muted profile-username">-</div>
+                <div class="d-flex flex-wrap gap-2 mt-2 profile-groups"></div>
+            </div>
+            <div class="user-info-meta">
+                <div>
+                    <span class="text-muted">Email</span>
+                    <strong class="profile-email">-</strong>
+                </div>
+                <div>
+                    <span class="text-muted">No HP</span>
+                    <strong class="profile-nohp">-</strong>
+                </div>
+                <div>
+                    <span class="text-muted">Level</span>
+                    <strong class="profile-level">-</strong>
+                </div>
+                <div>
+                    <span class="text-muted">Login Terakhir</span>
+                    <strong class="profile-login">-</strong>
+                </div>
+            </div>
+        </div>
+
+        <div class="card-body pt-0">
+            <ul class="nav nav-tabs mb-4" role="tablist">
+                <li class="nav-item" role="presentation">
+                    <button type="button" class="nav-link active" data-bs-toggle="tab" data-bs-target="#tab-user-profile" role="tab">
+                        <i class="bx bx-user me-1"></i>
+                        Profil
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button type="button" class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-user-password" role="tab">
+                        <i class="bx bx-lock-alt me-1"></i>
+                        Password
+                    </button>
+                </li>
+            </ul>
+
+            <div class="tab-content p-0">
+                <div class="tab-pane fade show active" id="tab-user-profile" role="tabpanel">
+                    <form id="form-user-profile">
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="form-label" for="username">Username</label>
+                                <input type="text" class="form-control" name="username" id="username" readonly>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label" for="level">User Level</label>
+                                <input type="text" class="form-control" name="level" id="level" readonly>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label" for="nama">Nama Lengkap</label>
+                                <input type="text" class="form-control" name="nama" id="nama" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label" for="email">Email</label>
+                                <input type="email" class="form-control" name="email" id="email" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label" for="nohp">No HP</label>
+                                <input type="text" class="form-control" name="nohp" id="nohp" maxlength="16" placeholder="Contoh: 08123456789">
+                            </div>
+                            <div class="col-12 d-flex justify-content-end">
+                                <button type="submit" class="btn btn-sm btn-primary">
+                                    <i class="bx bx-save me-1"></i>
+                                    Simpan Profil
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="tab-pane fade" id="tab-user-password" role="tabpanel">
+                    <form id="form-user-password">
+                        <div class="alert alert-info mb-3">
+                            Password harus mengandung huruf besar, huruf kecil, angka, dan karakter khusus.
+                        </div>
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="form-label" for="password">Password Baru</label>
+                                <div class="input-group">
+                                    <input type="password" class="form-control password-field" name="password" id="password" autocomplete="new-password" required>
+                                    <button type="button" class="btn btn-label-secondary toggle-password" data-password-target="#password" tabindex="-1">
+                                        <i class="bx bx-show"></i>
+                                    </button>
+                                </div>
+                                <div class="form-text password-feedback">Minimal 8 karakter.</div>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label" for="password2">Ulangi Password</label>
+                                <div class="input-group">
+                                    <input type="password" class="form-control password-field" name="password2" id="password2" autocomplete="new-password" required>
+                                    <button type="button" class="btn btn-label-secondary toggle-password" data-password-target="#password2" tabindex="-1">
+                                        <i class="bx bx-show"></i>
+                                    </button>
+                                </div>
+                                <div class="form-text password-match-feedback">Masukkan ulang password baru.</div>
+                            </div>
+                            <div class="col-12 d-flex justify-content-end">
+                                <button type="submit" class="btn btn-sm btn-primary">
+                                    <i class="bx bx-key me-1"></i>
+                                    Update Password
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

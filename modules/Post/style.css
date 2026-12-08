@@ -1,0 +1,119 @@
+.post-module .post-shell {
+  border: 0;
+  box-shadow: none;
+}
+
+.post-module .card-header {
+  padding: 0 0 1rem;
+  border-bottom: 1px solid #eceef1;
+  background: transparent;
+}
+
+.post-module .card-body {
+  padding: 1rem 0 0;
+}
+
+.post-module .post-tabs {
+  gap: 0.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid #eceef1;
+}
+
+.post-module .post-tabs .nav-link {
+  border-radius: 0.375rem;
+  color: #697a8d;
+  font-weight: 500;
+}
+
+.post-module .post-tabs .nav-link.active {
+  color: #fff;
+  background-color: #696cff;
+  box-shadow: 0 0.125rem 0.25rem rgba(105, 108, 255, 0.35);
+}
+
+.post-module .post-tab-content {
+  padding-top: 1.25rem;
+}
+
+.post-module .post-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.post-module .post-search-wrap {
+  width: min(100%, 360px);
+}
+
+.post-module .table {
+  margin-bottom: 0;
+}
+
+.post-module .table th {
+  color: #566a7f;
+  background: #f5f5f9;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.post-module .table td {
+  vertical-align: middle;
+}
+
+.post-module .table code {
+  color: #696cff;
+  background: rgba(105, 108, 255, 0.12);
+  border-radius: 0.25rem;
+  padding: 0.125rem 0.375rem;
+}
+
+.post-module .post-content {
+  min-height: 360px;
+  font-family: Consolas, monospace;
+  resize: vertical;
+}
+
+.post-module .post-side-panel,
+.post-module .post-setting-card {
+  padding: 1rem;
+  border: 1px solid #eceef1;
+  border-radius: 0.5rem;
+  background: #fff;
+}
+
+.post-module .post-form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.post-module .comment-body {
+  max-width: 420px;
+  white-space: pre-wrap;
+}
+
+.post-module .btn-xs {
+  padding: 0.25rem 0.45rem;
+  font-size: 0.75rem;
+  line-height: 1.2;
+}
+
+@media (max-width: 575.98px) {
+  .post-module .card-header {
+    align-items: stretch !important;
+    flex-direction: column;
+  }
+
+  .post-module .post-header-actions,
+  .post-module .post-header-actions .btn,
+  .post-module .post-search-wrap {
+    width: 100%;
+  }
+
+  .post-module .post-toolbar .btn {
+    width: 100%;
+  }
+}

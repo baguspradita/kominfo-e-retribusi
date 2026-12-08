@@ -1,0 +1,92 @@
+/* MDRusunawa — Fase 4A: style untuk modul rusunawa (Sneat + jsGrid) */
+
+.md-rusunawa-view .jsgrid-table .jsgrid-cell {
+    vertical-align: middle;
+}
+
+.md-rusunawa-view .jsgrid-table .jsgrid-header-row > .jsgrid-header-cell {
+    background-color: var(--bs-gray-100);
+    font-weight: 600;
+}
+
+.md-rusunawa-view .table-rusunawa .jsgrid-row:hover {
+    background-color: var(--bs-gray-50);
+}
+
+.md-rusunawa-view .btn-detail,
+.md-rusunawa-view .btn-edit,
+.md-rusunawa-view .btn-delete {
+    transition: all 0.15s ease;
+}
+
+.md-rusunawa-view .btn-detail:hover {
+    background-color: var(--bs-primary-bg-subtle);
+    color: var(--bs-primary);
+}
+
+.md-rusunawa-view .btn-edit:hover {
+    background-color: var(--bs-info-bg-subtle);
+    color: var(--bs-info);
+}
+
+.md-rusunawa-view .btn-delete:hover {
+    background-color: var(--bs-danger-bg-subtle);
+    color: var(--bs-danger);
+}
+
+.md-rusunawa-view .overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(255,255,255,0.7);
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.md-rusunawa-view .card {
+    position: relative;
+}
+
+.md-rusunawa-view .modal-header.bg-label-primary {
+    background-color: var(--bs-primary-bg-subtle) !important;
+    color: var(--bs-primary);
+    border-bottom: 1px solid var(--bs-primary-border-subtle);
+}
+
+.md-rusunawa-view .modal-header.bg-label-info {
+    background-color: var(--bs-info-bg-subtle) !important;
+    color: var(--bs-info);
+    border-bottom: 1px solid var(--bs-info-border-subtle);
+}
+
+.md-rusunawa-view .modal-header.bg-label-danger {
+    background-color: var(--bs-danger-bg-subtle) !important;
+    color: var(--bs-danger);
+    border-bottom: 1px solid var(--bs-danger-border-subtle);
+}
+
+.md-rusunawa-view .form-control-plaintext {
+    background-color: var(--bs-gray-100);
+    border-radius: var(--bs-border-radius);
+    padding: 0.5rem 0.75rem;
+    margin-bottom: 0;
+}
+
+.md-rusunawa-view .needs-validation .form-control:invalid,
+.md-rusunawa-view .needs-validation .form-control:invalid:focus {
+    border-color: var(--bs-danger);
+    box-shadow: 0 0 0 0.25rem rgba(var(--bs-danger-rgb), 0.25);
+}
+
+.md-rusunawa-view .invalid-feedback {
+    display: none;
+}
+
+.md-rusunawa-view .needs-validation.was-validated .form-control:invalid ~ .invalid-feedback,
+.md-rusunawa-view .needs-validation.was-validated .form-control:invalid:focus ~ .invalid-feedback {
+    display: block;
+}
